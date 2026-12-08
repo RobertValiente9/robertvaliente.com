@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SQP · Amigo Secreto Viñazo 2026</title>
-<meta name="description" content="47.554 mensajes, 9 cabros y un Meta AI que nadie pidió. Se viene el Amigo Secreto del Viñazo.">
+<meta name="description" content="47.554 mensajes, 9 weones y un Meta AI que nadie pidió. Se viene el Amigo Secreto del Viñazo.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0E3628">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="SQP · Amigo Secreto Viñazo 2026">
-<meta property="og:description" content="47.554 mensajes, 9 cabros y un Meta AI que nadie pidió. Se viene el Viñazo.">
+<meta property="og:description" content="47.554 mensajes, 9 weones y un Meta AI que nadie pidió. Se viene el Viñazo.">
 <meta property="og:url" content="https://robertvaliente.com/SQP/">
 <meta property="og:image" content="https://robertvaliente.com/SQP/og.png">
 <meta property="og:image:width" content="1200">
@@ -38,15 +39,17 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
 a{color:inherit}
+button{font-family:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
-.mono{font-family:var(--mono)}
 .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 h2.title{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem);line-height:.92;letter-spacing:-.035em;margin:.35em 0 .3em}
-.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--muted);margin:0;max-width:40ch}
+.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--muted);margin:0;max-width:44ch}
 section{position:relative}
+.hidden{display:none!important}
 
-/* ---------- Topbar (header de grupo de WhatsApp) ---------- */
+/* ---------- Topbar ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;z-index:50;height:58px;display:flex;align-items:center;gap:12px;padding:0 18px;background:rgba(10,42,31,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cream);border-bottom:1px solid rgba(245,239,226,.08)}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:-.02em;flex:none}
 .tb-name{font-weight:700;font-size:15px;line-height:1.15}
@@ -70,8 +73,16 @@ section{position:relative}
 .acr{font-family:var(--mono);font-size:clamp(.95rem,2.4vw,1.15rem);margin:0 0 26px;color:rgba(245,239,226,.75)}
 .acr b{color:var(--gold);font-weight:600;display:inline-block;transition:opacity .3s,transform .3s}
 .acr b.out{opacity:0;transform:translateY(6px)}
-.lead{font-size:clamp(1.25rem,3.2vw,1.75rem);line-height:1.3;max-width:30ch;margin:0 0 34px;font-weight:500}
+.lead{font-size:clamp(1.25rem,3.2vw,1.75rem);line-height:1.3;max-width:32ch;margin:0 0 30px;font-weight:500}
 .lead strong{color:var(--gold);font-weight:700}
+
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(233,185,73,.12);border:1.5px solid rgba(233,185,73,.55);border-radius:16px;padding:14px 16px;margin:0 0 30px;max-width:640px}
+.me p{margin:0;flex:1 1 260px;font-size:1rem;line-height:1.4}
+.me p b{color:var(--gold)}
+.me small{display:block;font-family:var(--mono);font-size:11.5px;opacity:.7;margin-top:3px}
+.me small a{color:var(--cream)}
+.chip-btn{font-weight:700;font-size:.95rem;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;background:var(--gold);color:var(--ink);white-space:nowrap}
+.chip-btn.alt{background:transparent;color:var(--cream);border:1.5px solid rgba(245,239,226,.5)}
 
 .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:420px;margin-bottom:10px}
 .cd{background:rgba(245,239,226,.08);border:1px solid rgba(245,239,226,.16);border-radius:14px;padding:10px 6px 8px;text-align:center}
@@ -88,12 +99,12 @@ section{position:relative}
 .btn-no{background:transparent;color:var(--cream);border:1.5px solid rgba(245,239,226,.45);transition:transform .28s cubic-bezier(.2,.8,.2,1.2),opacity .3s}
 .btn-no[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .rsvp-msg{font-family:var(--mono);font-size:13px;color:var(--gold);min-height:20px;margin:14px 0 0;max-width:52ch}
-.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;animation:bob 2.2s ease-in-out infinite}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;animation:bob 2.2s ease-in-out infinite;text-decoration:none}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 
 /* ---------- Ticker ---------- */
 .ticker{background:var(--red);color:var(--cream);overflow:hidden;border-block:2px solid var(--ink)}
-.ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
 .ticker span{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:-.01em;padding:14px 0;white-space:nowrap}
 .ticker i{font-style:normal;color:var(--gold);padding:0 .7em}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -114,11 +125,15 @@ section{position:relative}
 .row dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
 .row dd{margin:0;font-weight:700;font-size:1.2rem;line-height:1.25}
 .row dd small{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.45}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;background:var(--gold);color:var(--ink);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:6px}
+.tag.ok{background:#8FD9A8}
 @media (max-width:560px){.row{grid-template-columns:1fr;gap:6px}.ticket-top{padding-right:118px}.stamp{top:14px;right:12px;font-size:10px;padding:5px 8px}.stamp b{font-size:18px}.ticket-body{padding:8px 20px 22px}}
 .stamp{position:absolute;top:18px;right:18px;transform:rotate(9deg);border:3px solid var(--gold);color:var(--gold);font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;padding:6px 10px;border-radius:8px;text-align:center;line-height:1.2;opacity:.95}
 .stamp b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
 .lock-btn{margin-top:10px;font-family:var(--display);font-weight:700;font-size:1rem;padding:12px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .lock-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.lock-btn.go{background:var(--red);color:#fff;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
 .rules{list-style:none;margin:0;padding:0;counter-reset:r}
 .rules li{counter-increment:r;display:grid;grid-template-columns:54px 1fr;gap:8px;padding:0 0 22px}
 .rules li::before{content:counter(r,decimal-leading-zero);font-weight:800;font-size:1.9rem;line-height:1;color:var(--red);letter-spacing:-.04em}
@@ -126,42 +141,127 @@ section{position:relative}
 .rules span{color:var(--muted);font-size:.97rem}
 .rules-h{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 22px;color:var(--muted)}
 
-/* ---------- Números ---------- */
-.nums{background:var(--pine);color:var(--cream);padding:96px 0}
-.nums .kicker{color:var(--gold)}
-.nums .sub{color:rgba(245,239,226,.65)}
-.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(245,239,226,.14);border:1px solid rgba(245,239,226,.14);border-radius:20px;overflow:hidden;margin-top:48px}
-@media (max-width:880px){.num-grid{grid-template-columns:repeat(2,1fr)}}
-.num{background:var(--pine);padding:28px 22px 26px}
-.num b{display:block;font-weight:800;font-size:clamp(2.3rem,5.2vw,3.6rem);line-height:.95;letter-spacing:-.045em;color:var(--gold);font-variant-numeric:tabular-nums}
-.num p{margin:10px 0 0;font-size:.95rem;line-height:1.4;color:rgba(245,239,226,.8)}
+/* ---------- Wrapped ---------- */
+.wr{background:var(--ink);color:var(--cream);padding:100px 0;overflow:hidden}
+.wr .kicker{color:var(--gold)}
+.wr .sub{color:rgba(245,239,226,.65)}
+.wr-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+@media (max-width:880px){.wr-grid{grid-template-columns:1fr}}
+.wr-play{margin-top:30px;display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;border:0;border-radius:999px;padding:18px 28px 18px 20px;background:#1ED760;color:#062b14;cursor:pointer;box-shadow:0 6px 0 #129c45;transition:transform .15s,box-shadow .15s}
+.wr-play:hover{transform:translateY(-2px);box-shadow:0 8px 0 #129c45}
+.wr-play i{width:34px;height:34px;border-radius:50%;background:#062b14;color:#1ED760;display:grid;place-items:center;font-style:normal;font-size:14px}
+.wr-stack{position:relative;height:420px;cursor:pointer}
+.wr-card{position:absolute;width:230px;height:340px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wr-card .kicker{color:inherit;opacity:.75;font-size:11px}
+.wr-card b{font-weight:800;font-size:3.4rem;line-height:.9;letter-spacing:-.05em}
+.wr-card p{margin:0;font-weight:600;font-size:1rem;line-height:1.25}
+.wr-c1{left:6%;top:40px;background:var(--red);color:#fff;transform:rotate(-9deg)}
+.wr-c2{left:30%;top:0;background:var(--gold);color:var(--ink);transform:rotate(3deg);z-index:2}
+.wr-c3{left:54%;top:56px;background:#5B2A86;color:#fff;transform:rotate(11deg)}
+.wr-stack:hover .wr-c1{transform:rotate(-14deg) translate(-16px,6px)}
+.wr-stack:hover .wr-c3{transform:rotate(16deg) translate(16px,6px)}
+.wr-stack:hover .wr-c2{transform:rotate(0) translateY(-10px)}
+@media (max-width:560px){.wr-stack{height:360px}.wr-card{width:190px;height:290px}.wr-card b{font-size:2.8rem}.wr-c1{left:0}.wr-c2{left:22%}.wr-c3{left:44%}}
 
-/* ---------- Awards ---------- */
+/* stories */
+.stories{position:fixed;inset:0;z-index:100;background:rgba(5,12,9,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center}
+.story{position:relative;width:min(440px,100vw);height:min(820px,100svh);border-radius:22px;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (max-width:500px){.story{border-radius:0}}
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
+.bars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars span i{display:block;height:100%;width:0;background:#fff}
+.bars span.done i{width:100%}
+.st-top{position:absolute;top:24px;left:14px;right:10px;display:flex;align-items:center;justify-content:space-between;z-index:5;font-family:var(--mono);font-size:12px}
+.st-x{background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:6px 10px}
+.slide{position:absolute;inset:0;padding:96px 28px 56px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.slide .s-k{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.slide .s-big{font-weight:800;font-size:clamp(3.4rem,15vw,5.6rem);line-height:.88;letter-spacing:-.055em}
+.slide .s-big.q{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.2rem,9vw,3.1rem);line-height:1.05;letter-spacing:-.02em}
+.slide .s-mid{font-weight:800;font-size:clamp(1.6rem,6.5vw,2.2rem);line-height:1.05;letter-spacing:-.03em}
+.slide .s-sub{font-size:1.08rem;line-height:1.42;opacity:.92;font-weight:500;max-width:32ch}
+.slide ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.slide ol li{display:grid;grid-template-columns:40px 1fr auto;align-items:baseline;gap:8px;font-weight:800;font-size:1.55rem;letter-spacing:-.02em}
+.slide ol li em{font-style:normal;opacity:.6;font-size:1.1rem}
+.slide ol li small{font-family:var(--mono);font-weight:500;font-size:.85rem;opacity:.75}
+.slide > *{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.slide.on > *{opacity:1;transform:none}
+.slide.on > *:nth-child(2){transition-delay:.15s}.slide.on > *:nth-child(3){transition-delay:.35s}.slide.on > *:nth-child(4){transition-delay:.55s}.slide.on > *:nth-child(5){transition-delay:.75s}
+.st-nav{position:absolute;inset:0;display:grid;grid-template-columns:35% 65%;z-index:4}
+.st-nav button{background:none;border:0;cursor:pointer}
+.st-end{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:6}
+.st-end button{font-weight:700;border-radius:999px;padding:12px 18px;cursor:pointer;border:2px solid #fff;background:#fff;color:var(--red)}
+.st-end button+button{background:transparent;color:#fff}
+
+/* ---------- Awards tapados ---------- */
 .awards{padding:100px 0 96px;background:radial-gradient(800px 400px at 90% 0%,rgba(233,185,73,.22),transparent 60%),var(--cream)}
-.aw-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.aw-note{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted);text-align:right;margin:0}
-@media (max-width:640px){.aw-note{text-align:left}}
-.aw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
-@media (max-width:980px){.aw-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.aw-grid{grid-template-columns:1fr}}
-.card{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px 22px 20px;box-shadow:5px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
-.card:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)}
-.card-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.card-ico{width:42px;height:42px;border-radius:12px;background:var(--pine);display:grid;place-items:center;font-size:21px;flex:none}
-.card-cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;line-height:1.3;font-weight:600}
-.card-who{font-weight:800;font-size:1.9rem;line-height:1;letter-spacing:-.035em;margin:0}
-.card-stat{display:flex;align-items:baseline;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
-.card-stat b{font-weight:800;font-size:2.4rem;line-height:1;color:var(--red);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.card-stat span{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.card p{margin:auto 0 0;font-size:.96rem;line-height:1.45;color:#3c4a43}
-.card.gold{background:var(--gold)}
-.card.gold .card-cat,.card.gold p{color:var(--ink)}
-.card.gold .card-stat b{color:var(--pine)}
-.card.gold .card-stat span{color:rgba(19,33,27,.7)}
-.card.open{background:transparent;border-style:dashed;box-shadow:none}
-.card.open:hover{transform:none}
-.card.open .card-who{color:var(--muted)}
-.loud{text-transform:uppercase}
+.prep{margin-top:36px;background:var(--ink);color:#C9F2D4;border-radius:18px;padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.75;box-shadow:6px 6px 0 var(--gold-d);max-width:720px}
+.prep .ln{opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s}
+.prep .ln.on{opacity:1;transform:none}
+.prep .ln b{color:var(--gold);font-weight:600}
+.prep .wip{color:#F2A65A}
+.bar{margin-top:14px;height:10px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:10px;transition:width 2.6s cubic-bezier(.2,.8,.2,1)}
+.bar-l{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;opacity:.75}
+.env-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+@media (max-width:980px){.env-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.env-grid{grid-template-columns:1fr}}
+.env{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:20px 20px 18px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .18s,box-shadow .18s;text-align:left;font:inherit;color:inherit}
+.env:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.env.shake{animation:shake .45s}
+@keyframes shake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.env-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.env-ico{width:40px;height:40px;border-radius:12px;background:var(--pine);display:grid;place-items:center;font-size:20px;flex:none}
+.env-cat{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;line-height:1.1}
+.env p{margin:0 0 16px;font-size:.96rem;line-height:1.45;color:#3c4a43}
+.redact{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.redact i{flex:1;height:22px;border-radius:5px;background:repeating-linear-gradient(-45deg,var(--ink) 0 8px,#26352e 8px 16px)}
+.seal{position:absolute;top:-12px;right:-10px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8604E,#A52A1B);color:#FBE3DD;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:-.02em;box-shadow:0 3px 0 rgba(0,0,0,.25);transform:rotate(12deg)}
+
+/* ---------- Votación ---------- */
+.vote{padding:100px 0;background:var(--pine);color:var(--cream)}
+.vote .kicker{color:var(--gold)}
+.vote .sub{color:rgba(245,239,226,.7)}
+.v-status{margin-top:32px;display:grid;gap:12px;max-width:820px}
+.v-line{font-family:var(--mono);font-size:13px;line-height:1.6;color:rgba(245,239,226,.85)}
+.v-line b{color:var(--gold);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(245,239,226,.1);border-radius:999px;padding:4px 10px 4px 4px;font-family:var(--display);font-weight:600;font-size:.88rem}
+.pill.off{opacity:.45}
+.av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;flex:none;letter-spacing:-.03em}
+.v-lock{margin-top:28px;background:rgba(233,185,73,.12);border:1.5px dashed rgba(233,185,73,.6);border-radius:16px;padding:18px 20px;max-width:720px;line-height:1.45}
+.v-lock b{color:var(--gold)}
+.v-prog{position:sticky;top:66px;z-index:10;margin:34px 0 8px;background:rgba(10,42,31,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(245,239,226,.14);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-weight:700}
+.v-prog .bar{flex:1;margin:0;background:rgba(245,239,226,.12)}
+.v-prog .bar i{transition:width .4s}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+@media (max-width:860px){.cats{grid-template-columns:1fr}}
+.cat{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:18px 18px 16px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.cat.done{box-shadow:5px 5px 0 var(--gold)}
+.cat-h{display:flex;gap:10px;align-items:flex-start}
+.cat-e{font-size:24px;line-height:1.1}
+.cat-t{font-weight:800;font-size:1.15rem;line-height:1.2;letter-spacing:-.015em}
+.cat-n{font-size:.88rem;color:var(--muted);margin-top:3px;line-height:1.35}
+.cat-by{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--red);margin-top:4px;text-transform:uppercase}
+.cands{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.cand{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(19,33,27,.25);background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:600;font-size:.92rem;cursor:pointer;transition:transform .1s,background .15s,border-color .15s;color:var(--ink)}
+.cand:hover{border-color:var(--ink)}
+.cand:active{transform:scale(.96)}
+.cand.sel{background:var(--red);border-color:var(--red);color:#fff}
+.cand[disabled]{cursor:default;opacity:.55}
+.cand[disabled]:hover{border-color:rgba(19,33,27,.25)}
+.v-sub-h{font-weight:800;font-size:1.6rem;letter-spacing:-.025em;margin:56px 0 4px}
+.propose{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;max-width:720px}
+.propose input{flex:1 1 280px;font:inherit;font-size:1rem;padding:13px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.propose button{font-weight:800;font-size:1rem;border:2px solid var(--ink);border-radius:12px;padding:12px 18px;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.propose button[disabled]{opacity:.5;cursor:default}
+.mini{font-family:var(--mono);font-size:11.5px;background:none;border:1.5px solid currentColor;border-radius:8px;padding:3px 8px;cursor:pointer;color:var(--red);margin-left:auto;align-self:flex-start;white-space:nowrap}
+.empty{font-family:var(--mono);font-size:13px;color:rgba(245,239,226,.6);margin-top:14px}
+.res{margin-top:12px;display:grid;gap:6px}
+.res-r{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;font-size:.92rem;font-weight:600}
+.res-r .bar{margin:0;height:14px;background:rgba(19,33,27,.08)}
+.res-r .bar i{transition:none}
+.res-r.win{color:var(--red)}
+.admin-note{margin-top:28px;background:var(--gold);color:var(--ink);border-radius:14px;padding:14px 18px;font-weight:700;max-width:720px}
 
 /* ---------- Meta AI (chat) ---------- */
 .meta{padding:100px 0;background:var(--pine-2);color:var(--cream)}
@@ -200,12 +300,7 @@ section{position:relative}
 .tl q{font-family:var(--serif);font-style:italic;font-size:1.06em;quotes:"“" "”"}
 .tl li.next::after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(215,65,46,.18)}
 .tl li.next h3{color:var(--red)}
-@media (max-width:640px){
-  .tl::before{left:6px}
-  .tl li{grid-template-columns:1fr;gap:4px;padding-left:30px}
-  .tl li::after{left:0}
-  .tl time{text-align:left}
-}
+@media (max-width:640px){.tl::before{left:6px}.tl li{grid-template-columns:1fr;gap:4px;padding-left:30px}.tl li::after{left:0}.tl time{text-align:left}}
 
 /* ---------- Footer ---------- */
 .soon{background:var(--gold);border-top:2px solid var(--ink);padding:56px 0}
@@ -218,13 +313,27 @@ footer{background:var(--pine);color:rgba(245,239,226,.75);padding:44px 0 56px;fo
 footer .big{font-family:var(--display);font-weight:800;font-size:clamp(3rem,12vw,7rem);letter-spacing:-.06em;line-height:.85;color:var(--cream);margin:0 0 20px}
 footer a{color:var(--gold)}
 
+/* ---------- Modal sorteo ---------- */
+.modal{position:fixed;inset:0;z-index:95;background:rgba(5,12,9,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.reveal{width:min(460px,100%);background:var(--pine);color:var(--cream);border:2px solid var(--gold);border-radius:24px;padding:30px 26px 26px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.reveal .kicker{color:var(--gold)}
+.reveal h3{font-size:1.5rem;margin:.5em 0 .2em;letter-spacing:-.02em}
+.slot{margin:18px 0;height:110px;display:grid;place-items:center;border-radius:18px;background:rgba(245,239,226,.06);border:1.5px dashed rgba(245,239,226,.25);overflow:hidden}
+.slot b{font-weight:800;font-size:clamp(2.6rem,11vw,3.6rem);letter-spacing:-.045em;line-height:1}
+.slot.won{background:var(--gold);border:2px solid var(--gold)}
+.slot.won b{color:var(--ink);animation:pop .5s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.reveal p{margin:0 0 6px;line-height:1.45}
+.reveal small{display:block;font-family:var(--mono);font-size:12px;opacity:.7;line-height:1.5;margin-top:10px}
+.reveal .acts{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+
 /* ---------- Toast + confetti ---------- */
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:13.5px;line-height:1.45;padding:12px 18px;border-radius:14px;max-width:min(92vw,440px);z-index:90;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:13.5px;line-height:1.45;padding:12px 18px;border-radius:14px;max-width:min(92vw,440px);z-index:130;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3);border:1px solid rgba(245,239,226,.15)}
 .toast.show{transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){
-  .ticker-track,.bulb,.scroll-hint{animation:none}
+  .ticker-track,.bulb,.scroll-hint,.lock-btn.go{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -254,7 +363,13 @@ footer a{color:var(--gold)}
         <circle cx="113" cy="37" r="11" fill="#F5EFE2"/>
       </svg>SQP</h1>
     <p class="acr">SQP significa: <b id="acr">Sin Quórum Posible</b></p>
-    <p class="lead">Nueve cabros, un Meta AI que nadie pidió y 47.554 mensajes después, se viene el <strong>Amigo Secreto del Viñazo</strong>.</p>
+    <p class="lead">Nueve weones, un Meta AI que nadie pidió y 47.554 mensajes de puras weás después, se viene el <strong>Amigo Secreto del Viñazo</strong>.</p>
+
+    <div class="me hidden" id="me">
+      <p id="me-text"></p>
+      <button class="chip-btn" type="button" data-go="amigo-secreto" id="me-as">🎁 Mi amigo secreto</button>
+      <button class="chip-btn alt" type="button" data-go="votacion">🗳️ Votar</button>
+    </div>
 
     <div class="countdown" id="countdown" aria-label="Cuenta regresiva al Viñazo">
       <div class="cd"><b id="cd-d">--</b><span>días</span></div>
@@ -265,26 +380,23 @@ footer a{color:var(--gold)}
     <p class="cd-label" id="cd-label">para el Viñazo · viernes 25 de diciembre, en la noche</p>
 
     <div class="rsvp" id="rsvp">
-      <span class="rsvp-q">¿Apañas?</span>
+      <span class="rsvp-q">¿Apañai?</span>
       <button class="btn btn-yes" id="yes" type="button">Apaño 🎁</button>
       <button class="btn btn-no" id="no" type="button">No apaño</button>
     </div>
     <p class="rsvp-msg" id="rsvp-msg" aria-live="polite"></p>
   </div>
-  <a class="scroll-hint" href="#amigo-secreto">↓ hay más</a>
+  <a class="scroll-hint" href="#amigo-secreto" data-go="amigo-secreto">↓ hay más weás</a>
 </section>
 
-<!-- ================= TICKER ================= -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="ticker"></div>
-</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <!-- ================= AMIGO SECRETO ================= -->
 <section class="as" id="amigo-secreto">
   <div class="wrap">
     <p class="kicker" style="color:var(--red)">01 · Lo importante</p>
     <h2 class="title">El Amigo Secreto</h2>
-    <p class="sub">Edición Viñazo. Aprobado por unanimidad, cosa que en este grupo pasa una vez al año.</p>
+    <p class="sub">Edición Viñazo. Aprobado por unanimidad, cosa que en este grupo de weones pasa una vez al año.</p>
 
     <div class="as-grid">
       <article class="ticket">
@@ -295,147 +407,92 @@ footer a{color:var(--gold)}
         </div>
         <div class="ticket-body">
           <dl style="margin:0">
-            <div class="row"><dt>Dónde</dt><dd>Viñazo SQP<small>Viña del Mar. La dirección exacta, en el grupo (si alguien la manda).</small></dd></div>
+            <div class="row"><dt>Dónde</dt><dd>Viñazo SQP<small>Viña del Mar. La dirección exacta, en el grupo (si algún weón la manda).</small></dd></div>
             <div class="row"><dt>Cuándo</dt><dd>25 dic, noche → 28 dic<small>Llegar el 25 en la noche. "Voy en camino" no cuenta como llegar.</small></dd></div>
-            <div class="row"><dt>Presupuesto</dt><dd>$10.000 – $20.000<small>Empate técnico en la encuesta: 10–15 lucas (2 votos) contra 15–20 (2 votos). Para el rango de 0 a 5, cero votos: por fin SQP de acuerdo en algo.</small></dd></div>
-            <div class="row"><dt>Sorteo</dt><dd>Muy pronto, acá mismo
-              <small>Dolfi se lo está delegando a un agente.</small>
-              <button class="lock-btn" id="lock" type="button">🔒 Ver a quién me tocó</button></dd></div>
+            <div class="row"><dt>Presupuesto</dt><dd>$10.000 – $20.000 <span class="tag">tentativo</span><small>Todavía en discusión, pero va ganando esto: empate 2 a 2 entre 10–15 y 15–20 lucas. El rango de 0 a 5 tuvo cero votos. Por fin SQP de acuerdo en algo.</small></dd></div>
+            <div class="row"><dt>Sorteo</dt><dd id="sorteo-dd">Cargando…</dd></div>
           </dl>
         </div>
       </article>
 
       <div>
-        <p class="rules-h">Reglamento (no negociable)</p>
+        <p class="rules-h">Reglamento previo (no negociable, culiaos)</p>
         <ol class="rules">
-          <li><div><b>Prohibido preguntarle a Meta AI qué regalar.</b><span>Le dijo NPC al Rai y a los dos minutos tuvo que pedir perdón. No está para estas decisiones.</span></div></li>
-          <li><div><b>No vale regalar "un tobillo".</b><span>Lo propuso Pedrobben el día que nació el grupo. Seguimos sin entender por qué.</span></div></li>
-          <li><div><b>Si no apañas, igual pagas.</b><span>Así funciona SQP.</span></div></li>
-          <li><div><b>El regalo se entrega en persona, no por audio.</b><span>Va por ti, Dolfi: 60 audios en el grupo, el récord absoluto.</span></div></li>
-          <li><div><b>Borrar el mensaje donde contaste quién te tocó no lo borra de nuestras cabezas.</b><span>Va por ti, Pedrobben: 26 mensajes eliminados y 104 editados.</span></div></li>
-          <li><div><b>Lo que pasa en el Viñazo se queda en el Viñazo.</b><span>Los "ver una vez" también. Ya van 291 en este grupo.</span></div></li>
+          <li><div><b>Prohibido preguntarle a Meta AI qué regalar.</b><span>Le dijo NPC al Rai y a los dos minutos tuvo que pedir perdón. No está ni ahí para estas decisiones.</span></div></li>
+          <li><div><b>No vale regalar "un tobillo".</b><span>Lo propuso Pedrobben el día que nació el grupo. Seguimos sin entender qué chucha quiso decir.</span></div></li>
+          <li><div><b>Si no apañai, igual pagai.</b><span>Así funciona SQP, weón.</span></div></li>
+          <li><div><b>Tu link es personal: no lo mandí al grupo.</b><span>Si lo mandas, todos ven tu amigo secreto, votan por ti y quedai como el weón del año.</span></div></li>
+          <li><div><b>El regalo se entrega en persona, no por audio.</b><span>Sabemos quién eres. Lo vas a ver en los Awards.</span></div></li>
+          <li><div><b>Borrar el mensaje donde contaste quién te tocó no lo borra de nuestras cabezas.</b><span>Sabemos quién eres. Y cuántos llevas.</span></div></li>
+          <li><div><b>Lo que pasa en el Viñazo se queda en el Viñazo.</b><span>Los "ver una vez" también, sapos culiaos.</span></div></li>
         </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= NÚMEROS ================= -->
-<section class="nums" id="numeros">
-  <div class="wrap">
-    <p class="kicker">02 · La data no miente</p>
-    <h2 class="title">SQP en números</h2>
-    <p class="sub">Desde el 6 de noviembre de 2025 hasta hoy. Fuente: el export del grupo. Auditor: nadie.</p>
-    <div class="num-grid">
-      <div class="num"><b>47.554</b><p>mensajes en 397 días</p></div>
-      <div class="num"><b>~120</b><p>mensajes al día, en promedio. Todos los días. Durante un año.</p></div>
-      <div class="num"><b>629</b><p>mensajes el 13 de agosto, el récord. Motivo: una changa con tormenta eléctrica.</p></div>
-      <div class="num"><b>2.896</b><p>mensajes con "jaja", sin contar los "JSKSKWJS" y similares</p></div>
-      <div class="num"><b>955</b><p>stickers</p></div>
-      <div class="num"><b>405</b><p>veces que alguien escribió "apaño". Veces que alguien apañó de verdad: en revisión.</p></div>
-      <div class="num"><b>244</b><p>veces "aura". Aura neta del grupo: en negativo.</p></div>
-      <div class="num"><b>Mar 18:00</b><p>la hora y el día peak de SQP. Nadie en este grupo trabaja.</p></div>
+<!-- ================= WRAPPED ================= -->
+<section class="wr" id="wrapped">
+  <div class="wrap wr-grid">
+    <div>
+      <p class="kicker">02 · Rebobinando</p>
+      <h2 class="title">SQP Wrapped 2026</h2>
+      <p class="sub">Lo más épico del año en 12 pantallas. Como el de Spotify, pero con más garabatos y cero música.</p>
+      <button class="wr-play" type="button" id="wr-open"><i>▶</i>Ver el Wrapped</button>
+    </div>
+    <div class="wr-stack" id="wr-stack" role="button" tabindex="0" aria-label="Ver el Wrapped">
+      <div class="wr-card wr-c1"><span class="kicker">Mensajes</span><b>47.554</b><p>de puras weás</p></div>
+      <div class="wr-card wr-c2"><span class="kicker">Emoji del año</span><b>🤣</b><p>462 veces</p></div>
+      <div class="wr-card wr-c3"><span class="kicker">Récord</span><b>13 ago</b><p>la changa con tormenta</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= AWARDS ================= -->
+<!-- ================= AWARDS (TAPADOS) ================= -->
 <section class="awards" id="awards">
   <div class="wrap">
-    <div class="aw-head">
-      <div>
-        <p class="kicker" style="color:var(--red)">03 · Avance exclusivo</p>
-        <h2 class="title">SQP Awards 2026</h2>
-        <p class="sub">Resultados preliminares, sacados de 47.554 mensajes. La ceremonia oficial se viene.</p>
-      </div>
-      <p class="aw-note">auditado por: nadie<br>reclamos: a Meta AI<br>margen de error: el que quieras</p>
+    <p class="kicker" style="color:var(--red)">03 · Top secret</p>
+    <h2 class="title">SQP Awards 2026</h2>
+    <p class="sub">Los ganadores se revelan la noche del Viñazo. Por ahora: sobres sellados y pistas, para que empiecen a sudar.</p>
+
+    <div class="prep" id="prep" aria-label="Preparación de los SQP Awards">
+      <div class="ln">$ preparando ceremonia --con-garabatos</div>
+      <div class="ln">✓ Leyendo <b>47.554</b> mensajes de puras weás</div>
+      <div class="ln">✓ Contando <b>955</b> stickers (uno por uno, ctm)</div>
+      <div class="ln">✓ Recuperando los <b>119</b> mensajes eliminados. No se salvaron.</div>
+      <div class="ln">✓ Auditando los "voy en camino": <b>0</b> verificados</div>
+      <div class="ln wip">… Sobornando al jurado con piscola</div>
+      <div class="ln wip">… Imprimiendo sobres. Ensayando el discurso del líder.</div>
+      <div class="bar"><i id="prep-bar"></i></div>
+      <div class="bar-l"><span>preparación</span><span id="prep-pct">0%</span></div>
     </div>
 
-    <div class="aw-grid">
-      <article class="card gold">
-        <div class="card-top"><div class="card-ico">🏆</div><div class="card-cat">Spam de Oro<br>más mensajes</div></div>
-        <h3 class="card-who">Pedrobben</h3>
-        <div class="card-stat"><b>8.528</b><span>mensajes</span></div>
-        <p>Casi 1 de cada 5 mensajes de SQP. Además inició 173 conversaciones y tiró 49 @all. Nadie lo para.</p>
-      </article>
+    <div class="env-grid" id="envs"></div>
+  </div>
+</section>
 
-      <article class="card">
-        <div class="card-top"><div class="card-ico">📣</div><div class="card-cat">Premio Panorama<br>el que más invita</div></div>
-        <h3 class="card-who">Pedrobben</h3>
-        <div class="card-stat"><b>73</b><span>invitaciones</span></div>
-        <p>Changas, asados y juntas. PZ (33) y Dolfi (31) pelean el segundo lugar. Sí, otra vez Pedrobben. Esto está arreglado.</p>
-      </article>
+<!-- ================= VOTACIÓN ================= -->
+<section class="vote" id="votacion">
+  <div class="wrap">
+    <p class="kicker">04 · Democracia SQP</p>
+    <h2 class="title">Votación</h2>
+    <p class="sub">Los premios del pueblo. Uno vota una vez por categoría, en secreto. Los resultados se revelan en la ceremonia. Y si falta una categoría, la propones tú.</p>
 
-      <article class="card">
-        <div class="card-top"><div class="card-ico">😂</div><div class="card-cat">Risa Fácil<br>más "jaja"</div></div>
-        <h3 class="card-who">Piwi</h3>
-        <div class="card-stat"><b>921</b><span>mensajes riéndose</span></div>
-        <p>Fundador del grupo y autor de 76 "basado". Meta AI lo declaró "basado/GOAT". No hay más preguntas.</p>
-      </article>
+    <div class="v-status" id="v-status"></div>
+    <div class="admin-note hidden" id="admin-note">👑 Modo líder: estás viendo los resultados en vivo. Que nadie más vea esta pantalla. <a href="#" id="admin-out" style="color:inherit">Salir del modo líder</a></div>
+    <div class="v-lock hidden" id="v-lock">🔒 <b>Para votar necesitas tu link personal.</b> Dolfi te lo manda por interno. Si no te llegó, reclámale a él, no a mí. Mientras tanto, mira las categorías y anda pensando, weón.</div>
 
-      <article class="card">
-        <div class="card-top"><div class="card-ico">🦉</div><div class="card-cat">Búho del Año<br>entre 1 y 6 am</div></div>
-        <h3 class="card-who">Rayo Rai</h3>
-        <div class="card-stat"><b>140</b><span>mensajes de madrugada</span></div>
-        <p>Le teme a los rayos, no a las ojeras. También es el que más le habla a Meta AI (62 veces). Saquen sus conclusiones.</p>
-      </article>
+    <div class="v-prog hidden" id="v-prog"><span id="v-prog-t">0 de 12</span><div class="bar"><i id="v-prog-bar"></i></div></div>
+    <div class="cats" id="cats"></div>
 
-      <article class="card">
-        <div class="card-top"><div class="card-ico">📢</div><div class="card-cat">Mayúsculas de Oro<br>el que más grita</div></div>
-        <h3 class="card-who loud">Lolo</h3>
-        <div class="card-stat"><b>281</b><span>MENSAJES GRITANDO</span></div>
-        <p>Campeón absoluto del ALL ROUNDED, así que algo de derecho a gritar tiene.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><div class="card-ico">🎨</div><div class="card-cat">Sticker de Oro<br>más stickers</div></div>
-        <h3 class="card-who">PZ</h3>
-        <div class="card-stat"><b>267</b><span>stickers</span></div>
-        <p>Lolo quedó segundo con 243. Final de infarto, definida por foto finish.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><div class="card-ico">🗳️</div><div class="card-cat">Premio Democracia<br>más encuestas</div></div>
-        <h3 class="card-who">Bruhn</h3>
-        <div class="card-stat"><b>4</b><span>encuestas · 0 mensajes borrados</span></div>
-        <p>Empatado con PZ, pero solo las de Bruhn traen la opción "no, los odio a todos". Premio Transparencia de regalo.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><div class="card-ico">🎙️</div><div class="card-cat">Podcaster del Año<br>más audios</div></div>
-        <h3 class="card-who">Dolfi</h3>
-        <div class="card-stat"><b>60</b><span>audios · 0 mayúsculas</span></div>
-        <p>Bruhn mandó cero. El líder no escribe: dicta. Y en 13 meses no ha gritado ni una vez.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><div class="card-ico">🗣️</div><div class="card-cat">Monólogo del Año<br>racha sin respuesta</div></div>
-        <h3 class="card-who">Rotten</h3>
-        <div class="card-stat"><b>17</b><span>mensajes seguidos</span></div>
-        <p>Sin que nadie se metiera. Récord absoluto de SQP. Le habló a la nada y la nada no contestó.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><div class="card-ico">📝</div><div class="card-cat">Premio Novelista<br>mensajes más largos</div></div>
-        <h3 class="card-who">Pipe</h3>
-        <div class="card-stat"><b>29</b><span>caracteres por mensaje</span></div>
-        <p>El promedio más alto del grupo. En SQP, eso cuenta como ensayo.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><div class="card-ico">🤖</div><div class="card-cat">Integrante que nadie invitó<br>mención especial</div></div>
-        <h3 class="card-who">Meta AI</h3>
-        <div class="card-stat"><b>356</b><span>respuestas</span></div>
-        <p>Nombró a Dolfi "líder y lieder de la banda", le dijo NPC al Rai y a los dos minutos pidió perdón.</p>
-      </article>
-
-      <article class="card open">
-        <div class="card-top"><div class="card-ico">❓</div><div class="card-cat">Categoría abierta<br>se vota en el Viñazo</div></div>
-        <h3 class="card-who">¿Tú?</h3>
-        <div class="card-stat"><b>???</b><span>por definir</span></div>
-        <p>Primero en quedarse dormido, último en pagar, el que llega con el regalo sin envolver… Las nominaciones están abiertas.</p>
-      </article>
-    </div>
+    <h3 class="v-sub-h">Categorías de los cabros</h3>
+    <p class="sub" style="font-size:1.05rem">Las propone cualquiera con su link (máximo 3 por cabeza) y se votan igual que las oficiales. Quedan firmadas, así que hazte cargo.</p>
+    <form class="propose hidden" id="propose" autocomplete="off">
+      <input id="prop-in" maxlength="90" placeholder="Ej: El más probable que se mee en la piscina" aria-label="Nueva categoría">
+      <button type="submit" id="prop-btn">Proponer</button>
+    </form>
+    <div class="cats" id="cats-p"></div>
+    <p class="empty hidden" id="p-empty">Todavía nadie propone nada. Típico.</p>
   </div>
 </section>
 
@@ -443,7 +500,7 @@ footer a{color:var(--gold)}
 <section class="meta" id="meta-ai">
   <div class="wrap meta-grid">
     <div>
-      <p class="kicker">04 · Grandes éxitos</p>
+      <p class="kicker">05 · Grandes éxitos</p>
       <h2 class="title">Meta AI opina</h2>
       <p class="sub">(nadie le preguntó)</p>
       <ul class="meta-facts">
@@ -453,7 +510,6 @@ footer a{color:var(--gold)}
         <li>Rol actual: árbitro de debates, generador de apodos y jefe de RR.HH. de la parrilla.</li>
       </ul>
     </div>
-
     <div class="phone" role="img" aria-label="Recreación del chat de SQP con mensajes de Meta AI">
       <div class="phone-head">
         <div class="avatar">SQP</div>
@@ -463,11 +519,9 @@ footer a{color:var(--gold)}
         <span class="day">17 NOV 2025</span>
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>¡Hola! ¿En qué puedo ayudarte hoy? 😊<time>00:15</time></div>
         <div class="msg in"><span class="who c-lolo">Lolo</span>Ándate a la mierda meta ai<time>00:15</time></div>
-
         <span class="day">10 ENE 2026</span>
         <div class="msg out">Un líder sabio nunca busca la guerra pero siempre está preparado para ella…<time>14:36</time></div>
         <div class="msg in"><span class="who c-pedro">Pedrobben</span>Uff Que aura<time>14:38</time></div>
-
         <span class="day">14 AGO 2026</span>
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>Es la paradoja del superhéroe con kryptonita personal.<br><br>Rayo Rai = controla los rayos, pero si le cae uno encima se le apaga el aura al instante.<time>13:03</time></div>
         <div class="msg in"><span class="who c-rai">Rayo Rai</span><span class="at">@Meta AI</span> … rayo rai decidio no exponerse a una tormenta electrica<time>13:05</time></div>
@@ -475,7 +529,6 @@ footer a{color:var(--gold)}
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>El aura no se farmea a lo bestia, se gana cuando te da igual quedar como weón.<time>13:11</time></div>
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>Si Rayo Rai corre solo cuando cae el rayo, el aura no es de líder... es de NPC.<time>13:12</time></div>
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>Me dejé llevar por la historia del rayo y te etiqueté de NPC sin la parte completa. Ahí sí metí la pata.<time>13:14</time></div>
-
         <span class="day">15 AGO 2026</span>
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>Ya eres líder y lieder de la banda. Ahora ve a encender esa parrilla antes que te asciendan a jefe de ortografía.<time>14:10</time></div>
         <div class="msg in ai"><span class="who c-ai">Meta AI</span>Democracia SQP con veto de asador.<time>14:17</time></div>
@@ -487,32 +540,31 @@ footer a{color:var(--gold)}
 <!-- ================= HISTORIA ================= -->
 <section class="hist" id="historia">
   <div class="wrap">
-    <p class="kicker" style="color:var(--red)">05 · Lore</p>
+    <p class="kicker" style="color:var(--red)">06 · Lore</p>
     <h2 class="title">Breve historia de SQP</h2>
-    <p class="sub">Trece meses, contados por alguien que leyó los 47.554 mensajes para que tú no tuvieras que hacerlo.</p>
+    <p class="sub">Trece meses, contados por alguien que leyó los 47.554 mensajes para que ustedes no tuvieran que hacerlo, flojos culiaos.</p>
     <ol class="tl">
       <li><time>6 nov 2025</time><div><h3>El génesis</h3><p>Piwi crea el grupo para comprarle un regalo a un amigo. Lluvia de ideas: ropa, guantes, merch del Metro y, cortesía de Pedrobben, <q>un tobillo</q>.</p></div></li>
-      <li><time>16 nov 2025</time><div><h3>Se jubila el SQP original</h3><p>Seis años después, el grupo viejo queda atrás. PZ propone <q>Basados Unidos</q>. A las 23:37 Pedrobben le pone SQP igual. A las 23:50, PZ: <q>NOOO. Otro nombre</q>. No pasó nada.</p></div></li>
+      <li><time>16 nov 2025</time><div><h3>Se jubila el SQP original</h3><p>Seis años después, el grupo viejo queda atrás. PZ propone <q>Basados Unidos</q>. A las 23:37 Pedrobben le pone SQP igual. A las 23:50, PZ: <q>NOOO. Otro nombre</q>. Nadie lo pescó.</p></div></li>
       <li><time>19 dic 2025</time><div><h3>Primer amigo secreto</h3><p>La encuesta de Bruhn: <q>sí q divertido</q>, 7 votos. <q>no, los odio a todos</q>, 0 votos. Todavía.</p></div></li>
       <li><time>6 ene 2026</time><div><h3>Corito sano</h3><p>Piwi decreta: <q>SQP oficialmente grupo corito sano</q>. Nadie lo ha derogado.</p></div></li>
       <li><time>10 ene 2026</time><div><h3>Nace el líder</h3><p>Dolfi: <q>Un líder sabio nunca busca la guerra pero siempre está preparado para ella…</q>. Pedrobben: <q>Uff que aura</q>. Nadie lo eligió. Nadie lo discutió.</p></div></li>
       <li><time>21 feb 2026</time><div><h3>ALL ROUNDED</h3><p>Dolfi organiza un torneo de FIFA, COD y Brawl con tabla de puntos y todo. A las 00:50, Lolo es coronado campeón absoluto.</p></div></li>
-      <li><time>13 ago 2026</time><div><h3>Récord histórico: 629 mensajes</h3><p>Changa con tormenta eléctrica. Unos juegan bajo los truenos. Rayo Rai <q>decidió no exponerse</q>.</p></div></li>
+      <li><time>13 ago 2026</time><div><h3>Récord histórico: 629 mensajes</h3><p>Changa con tormenta eléctrica. Unos juegan bajo los truenos como weones. Rayo Rai <q>decidió no exponerse</q>.</p></div></li>
       <li><time>14 ago 2026</time><div><h3>Meta AI se mete</h3><p>Le dice NPC al Rai. Dos minutos después: <q>Ahí sí metí la pata</q>.</p></div></li>
       <li><time>17 nov 2026</time><div><h3>Unanimidad</h3><p>¿Viñazo del 25 en la noche al 28? 8 votos a favor, 0 en contra. Primera vez que SQP se pone de acuerdo en algo.</p></div></li>
-      <li class="next"><time>25 dic 2026</time><div><h3>Viñazo + Amigo Secreto</h3><p>Próximo capítulo. Traigan el regalo. Envuelto, idealmente.</p></div></li>
+      <li class="next"><time>25 dic 2026</time><div><h3>Viñazo + Amigo Secreto + SQP Awards</h3><p>Próximo capítulo. Traigan el regalo, envuelto idealmente, y la dignidad (opcional).</p></div></li>
     </ol>
   </div>
 </section>
 
-<!-- ================= PRÓXIMAMENTE ================= -->
 <section class="soon">
   <div class="wrap">
-    <p class="kicker">06 · En construcción</p>
+    <p class="kicker">07 · En construcción</p>
     <h2>Próximamente en esta página</h2>
     <ul>
-      <li>🎁 El sorteo del Amigo Secreto<small>cada uno ve solo a quién le tocó</small></li>
-      <li>🏆 SQP Awards con votación<small>categorías nuevas y derecho a reclamo</small></li>
+      <li>🏆 Ceremonia de los SQP Awards<small>noche del Viñazo, con sobres y todo</small></li>
+      <li>📊 Resultados de la votación<small>se revelan en la ceremonia, ni antes ni después</small></li>
       <li>🎮 ALL ROUNDED 2027<small>Lolo defiende el título</small></li>
     </ul>
   </div>
@@ -521,11 +573,36 @@ footer a{color:var(--gold)}
 <footer>
   <div class="wrap">
     <p class="big">SQP</p>
-    <p>Hecho por Dolfi, autoproclamado líder, con ayuda de Claude. Meta AI no fue consultado.<br>
+    <p>Hecho por Dolfi, autoproclamado líder, con ayuda de Claude. Meta AI no fue consultado (por weón).<br>
     Datos: export del grupo, 6 nov 2025 – 8 dic 2026. Cualquier parecido con la realidad es 100% intencional.<br>
-    <a href="#top">↑ volver arriba</a></p>
+    <a href="#top" data-go="top">↑ volver arriba</a></p>
   </div>
 </footer>
+
+<!-- Wrapped (historias) -->
+<div class="stories hidden" id="stories" role="dialog" aria-modal="true" aria-label="SQP Wrapped 2026">
+  <div class="story" id="story">
+    <div class="bars" id="bars"></div>
+    <div class="st-top"><span>SQP Wrapped 2026</span><button class="st-x" id="st-x" type="button" aria-label="Cerrar">×</button></div>
+    <div id="slides"></div>
+    <div class="st-nav"><button type="button" id="st-prev" aria-label="Anterior"></button><button type="button" id="st-next" aria-label="Siguiente"></button></div>
+  </div>
+</div>
+
+<!-- Revelación del amigo secreto -->
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="Tu amigo secreto">
+  <div class="reveal">
+    <p class="kicker">Amigo Secreto SQP 2026</p>
+    <h3 id="rv-hola">Wena. Te tocó…</h3>
+    <div class="slot" id="slot"><b id="slot-name">?</b></div>
+    <p id="rv-line"></p>
+    <small>Presupuesto tentativo: $10.000 – $20.000. Ni un peso menos, rata.<br>No lo cuentes en el grupo, sapo.</small>
+    <div class="acts">
+      <button class="chip-btn" type="button" id="rv-again">Ver de nuevo</button>
+      <button class="chip-btn alt" type="button" id="rv-close" style="color:var(--cream)">Cerrar</button>
+    </div>
+  </div>
+</div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -534,59 +611,71 @@ footer a{color:var(--gold)}
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  /* ---------- identidad: #k=token (link personal) o #admin=token ---------- */
+  let K = null, ADMIN = null;
+  try {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get('k')) { K = h.get('k'); localStorage.setItem('sqp:k', K); }
+    if (h.get('admin')) { ADMIN = h.get('admin'); sessionStorage.setItem('sqp:admin', ADMIN); }
+    if (h.get('k') || h.get('admin')) history.replaceState(null, '', location.pathname + location.search);
+    K = K || localStorage.getItem('sqp:k');
+    ADMIN = ADMIN || sessionStorage.getItem('sqp:admin');
+  } catch (e) {}
+  let YO = null;
+
+  const API = '/api/sqp';
+  async function api(body) {
+    const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Algo falló. Culpa de Meta AI.');
+    return d;
+  }
 
   /* ---------- toast ---------- */
   let toastT;
   function toast(msg) {
-    const t = $('#toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastT);
-    toastT = setTimeout(() => t.classList.remove('show'), 3600);
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3800);
   }
+
+  /* ---------- scroll interno sin tocar el hash ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.go);
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    if (a.id === 'me-as' && SORTEO_MIO) setTimeout(openReveal, 700);
+  });
 
   /* ---------- "está escribiendo…" ---------- */
   const typing = [
-    'Pedrobben está escribiendo…',
-    'Dolfi está grabando un audio…',
-    'Lolo está escribiendo EN MAYÚSCULAS…',
-    'PZ está eligiendo un sticker…',
-    'Piwi: jajajajajajaja',
-    'Bruhn está creando una encuesta…',
-    'Rotten está escribiendo (mensaje 17 de 17)…',
-    'Pipe está escribiendo un párrafo…',
-    'Rayo Rai está en línea (son las 3:47 am)',
-    'Meta AI está opinando sin que nadie le pregunte…',
-    'Pedrobben eliminó este mensaje',
-    'Pedrobben está escribiendo… otra vez',
+    'Pedrobben está escribiendo…', 'Alguien está grabando un audio de 4 minutos…',
+    'Meta AI está opinando sin que nadie le pregunte…', 'Dolfi está delegando el sorteo a un agente…',
+    'Lolo está defendiendo el título del ALL ROUNDED…', 'Rayo Rai está revisando si hay tormenta eléctrica…',
+    'PZ está proponiendo "Basados Unidos" otra vez…', 'Pipe está calculando cuánto sale por persona…',
+    'Bruhn está pensando si apaña…', 'Piwi está creando otro grupo…', 'Rotten está en camino (mentira)…',
+    'Alguien eliminó este mensaje', 'Pedrobben está escribiendo… otra vez, ctm',
   ];
   let ti = 0;
   const typingEl = $('#typing');
   setInterval(() => {
     typingEl.classList.add('fade');
-    setTimeout(() => {
-      ti = (ti + 1) % typing.length;
-      typingEl.textContent = typing[ti];
-      typingEl.classList.remove('fade');
-    }, 350);
+    setTimeout(() => { ti = (ti + 1) % typing.length; typingEl.textContent = typing[ti]; typingEl.classList.remove('fade'); }, 350);
   }, 2600);
 
   /* ---------- SQP significa… ---------- */
-  const acr = [
-    'Sin Quórum Posible', 'Siempre Queremos Previa', 'Sindicato de Quienes no Pagan',
-    'Se Quemó la Parrilla', 'Simps Que Pichanguean', 'Solo Queremos Piscola',
-    'Sociedad de Quejas y Pichangas', 'Se Quedó Pegado', 'Sí, Que Previa',
-    'nadie sabe. nunca nadie supo.'
-  ];
+  const acr = ['Sin Quórum Posible', 'Siempre Queremos Previa', 'Sindicato de Quienes no Pagan', 'Se Quemó la Parrilla',
+    'Simps Que Pichanguean', 'Solo Queremos Piscola', 'Sociedad de Quejas y Pichangas', 'Se Quedó Pegado',
+    'Sí, Qué Previa', 'Sálvese Quien Pueda (sí, como el de la tele)'];
   let ai = 0;
   const acrEl = $('#acr');
   setInterval(() => {
     acrEl.classList.add('out');
-    setTimeout(() => {
-      ai = (ai + 1) % acr.length;
-      acrEl.textContent = acr[ai];
-      acrEl.classList.remove('out');
-    }, 300);
+    setTimeout(() => { ai = (ai + 1) % acr.length; acrEl.textContent = acr[ai]; acrEl.classList.remove('out'); }, 300);
   }, 2400);
 
   /* ---------- cuenta regresiva ---------- */
@@ -599,39 +688,31 @@ footer a{color:var(--gold)}
     const days = Math.floor(d / 864e5); d -= days * 864e5;
     const h = Math.floor(d / 36e5); d -= h * 36e5;
     const m = Math.floor(d / 6e4); d -= m * 6e4;
-    const s = Math.floor(d / 1e3);
     $('#cd-d').textContent = days; $('#cd-h').textContent = pad(h);
-    $('#cd-m').textContent = pad(m); $('#cd-s').textContent = pad(s);
-    if (now >= target) {
-      $('#cd-label').textContent = now < end ? '¡Viñazo en curso! Deja el celular y anda a la parrilla.' : 'Viñazo 2026: terminado. Que alguien suba las fotos.';
-    }
+    $('#cd-m').textContent = pad(m); $('#cd-s').textContent = pad(Math.floor(d / 1e3));
+    if (now >= target) $('#cd-label').textContent = now < end ? '¡Viñazo en curso! Suelta el celular y anda a la parrilla, weón.' : 'Viñazo 2026: terminado. Que alguien suba las fotos.';
   }
   tick(); setInterval(tick, 1000);
 
   /* ---------- ticker ---------- */
-  const words = ['AURA', 'BASADO', 'APAÑO', 'FACTOS', 'DALE TU CORTE', 'CORITO SANO', 'DÉMOSLE', 'NASHE', 'VOY EN CAMINO', 'GOAT', 'YIA', 'SIPO', '¿A QUÉ HORA?', 'NO APAÑO', 'UFF QUE AURA', 'CHANGA', 'VIÑAZO'];
+  const words = ['AURA', 'BASADO', 'APAÑO', 'FACTOS', 'DALE TU CORTE', 'CORITO SANO', 'DÉMOSLE', 'NASHE', 'VOY EN CAMINO', 'GOAT', 'WENA CTM', 'YIA', 'SIPO', '¿A QUÉ HORA?', 'NO APAÑO', 'UFF QUE AURA', 'CHANGA', 'COOKED', 'VIÑAZO', 'CHÚPALO'];
   const chunk = words.map((w) => `<span>${w}<i>✦</i></span>`).join('');
   $('#ticker').innerHTML = chunk + chunk;
 
   /* ---------- luces ---------- */
   const lights = $('#lights');
   function buildLights() {
-    const w = lights.clientWidth;
-    const n = Math.max(10, Math.round(w / 56));
+    const w = lights.clientWidth, n = Math.max(10, Math.round(w / 56));
     const colors = ['#E9B949', '#D7412E', '#8FD9A8', '#F5EFE2', '#5FB3F0'];
-    let path = '', html = '';
     const pts = [];
-    for (let i = 0; i <= n; i++) {
-      const x = (i / n) * w;
-      const y = 8 + Math.sin((i / n) * Math.PI * 6) * 7 + 7;
-      pts.push([x, y]);
-    }
-    path = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + (p[1] - 4).toFixed(1)).join(' L');
+    for (let i = 0; i <= n; i++) pts.push([(i / n) * w, 15 + Math.sin((i / n) * Math.PI * 6) * 7]);
+    let html = '';
     pts.forEach(([x, y], i) => {
       if (i === 0 || i === n) return;
       const c = colors[i % colors.length];
       html += `<span class="bulb" style="left:${x}px;top:${y}px;background:${c};box-shadow:0 0 12px 2px ${c}99;animation-delay:${(i % 5) * 0.37}s"></span>`;
     });
+    const path = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + (p[1] - 4).toFixed(1)).join(' L');
     lights.innerHTML = `<svg preserveAspectRatio="none"><path d="${path}" stroke="#2b3a33" stroke-width="1.5" fill="none"/></svg>` + html;
   }
   buildLights();
@@ -641,18 +722,14 @@ footer a{color:var(--gold)}
   const snow = $('#snow');
   if (!reduce) {
     const ctx = snow.getContext('2d');
-    let flakes = [], W, H, dpr;
+    let flakes = [], W, H;
     function size() {
-      dpr = Math.min(2, devicePixelRatio || 1);
+      const dpr = Math.min(2, devicePixelRatio || 1);
       W = snow.clientWidth; H = snow.clientHeight;
-      snow.width = W * dpr; snow.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, (W * H) / 11000));
-      flakes = Array.from({ length: n }, () => ({
-        x: Math.random() * W, y: Math.random() * H,
-        r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.25,
-        d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.35,
-      }));
+      snow.width = W * dpr; snow.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      flakes = Array.from({ length: Math.round(Math.min(110, (W * H) / 11000)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.25,
+        d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.35 }));
     }
     size(); addEventListener('resize', size);
     let visible = true;
@@ -663,8 +740,7 @@ footer a{color:var(--gold)}
         for (const f of flakes) {
           f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
           if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245,239,226,${f.o})`; ctx.fill();
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(245,239,226,${f.o})`; ctx.fill();
         }
       }
       requestAnimationFrame(frame);
@@ -672,16 +748,14 @@ footer a{color:var(--gold)}
   }
 
   /* ---------- confetti ---------- */
-  const cf = $('#confetti');
-  const cctx = cf.getContext('2d');
+  const cf = $('#confetti'), cctx = cf.getContext('2d');
   let parts = [], running = false;
-  function confetti(x, y) {
+  function confetti(x = innerWidth / 2, y = innerHeight / 2, n = 140) {
     if (reduce) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
-    cf.width = innerWidth * dpr; cf.height = innerHeight * dpr;
-    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colors = ['#D7412E', '#E9B949', '#0E3628', '#F5EFE2', '#8FD9A8'];
-    for (let i = 0; i < 140; i++) {
+    cf.width = innerWidth * dpr; cf.height = innerHeight * dpr; cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colors = ['#D7412E', '#E9B949', '#0E3628', '#F5EFE2', '#8FD9A8', '#1ED760'];
+    for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, v = Math.random() * 9 + 4;
       parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, w: Math.random() * 8 + 4, h: Math.random() * 5 + 3,
         r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: colors[i % colors.length], life: 0 });
@@ -693,41 +767,28 @@ footer a{color:var(--gold)}
     parts = parts.filter((p) => p.life < 180 && p.y < innerHeight + 30);
     for (const p of parts) {
       p.life++; p.vy += 0.28; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.r);
-      cctx.fillStyle = p.c; cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cctx.restore();
+      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.r); cctx.fillStyle = p.c; cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cctx.restore();
     }
     if (parts.length) requestAnimationFrame(step); else { running = false; cctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
 
-  /* ---------- ¿Apañas? ---------- */
+  /* ---------- ¿Apañai? ---------- */
   const yes = $('#yes'), no = $('#no'), rsvp = $('#rsvp'), msg = $('#rsvp-msg');
-  const yesLines = [
-    'Anotado. Igual ibas a tener que pagar.',
-    'Apañaste. +1.000 de aura.',
-    'Quedaste en la lista. Pedrobben ya lo está anunciando con un @all.',
-    'Confirmado. Ahora no vale el "voy en camino".',
-  ];
+  const yesLines = ['Anotado. Igual ibai a tener que pagar.', 'Apañaste. +1.000 de aura.',
+    'Quedaste en la lista. Pedrobben ya lo está anunciando con un @all.', 'Confirmado. Ahora no vale el "voy en camino", weón.'];
   let yi = 0;
-  yes.addEventListener('click', (e) => {
-    const r = yes.getBoundingClientRect();
-    confetti(r.left + r.width / 2, r.top + r.height / 2);
+  yes.addEventListener('click', () => {
+    const r = yes.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2);
     msg.textContent = yesLines[yi++ % yesLines.length];
   });
-
-  const noLines = [
-    'Mmm, no.', 'Casi.', 'La encuesta quedó 8 a 0.', '¿Seguro?', 'Rayo Rai, ¿eres tú?',
-    'Este botón tampoco apaña.',
-  ];
+  const noLines = ['Mmm, no.', 'Casi, weón.', 'La encuesta quedó 8 a 0, ctm.', '¿Seguro?', 'Rayo Rai, ¿eres tú?', 'Este botón tampoco apaña.'];
   let tries = 0;
   function flee(e) {
     if (no.disabled) return;
     if (e) e.preventDefault();
-    tries++;
-    if (tries >= 7) {
-      no.disabled = true;
-      no.style.transform = '';
-      no.textContent = 'No apaño';
-      msg.textContent = 'La encuesta oficial quedó 8 a 0. No apañar no estaba en el menú.';
+    if (++tries >= 7) {
+      no.disabled = true; no.style.transform = '';
+      msg.textContent = 'La encuesta oficial quedó 8 a 0. No apañar no estaba en el menú, culiao.';
       return;
     }
     const cr = rsvp.getBoundingClientRect();
@@ -735,12 +796,8 @@ footer a{color:var(--gold)}
     const br = no.getBoundingClientRect();
     const baseX = br.left - cr.left, baseY = br.top - cr.top;
     const maxX = Math.max(0, Math.min(cr.width, innerWidth - cr.left - 12) - br.width);
-    const maxY = 110;
-    let tx, ty, guard = 0;
-    do {
-      tx = Math.random() * maxX; ty = Math.random() * maxY - 20;
-      guard++;
-    } while (guard < 20 && Math.hypot(tx - baseX, ty - baseY) < 90);
+    let tx, ty, g = 0;
+    do { tx = Math.random() * maxX; ty = Math.random() * 110 - 20; } while (++g < 20 && Math.hypot(tx - baseX, ty - baseY) < 90);
     no.style.transform = `translate(${(tx - baseX).toFixed(0)}px, ${(ty - baseY).toFixed(0)}px) rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
     msg.textContent = noLines[(tries - 1) % noLines.length];
   }
@@ -748,15 +805,316 @@ footer a{color:var(--gold)}
   no.addEventListener('pointerdown', flee);
   no.addEventListener('click', (e) => { e.preventDefault(); flee(); });
 
-  /* ---------- sorteo bloqueado ---------- */
-  const lockLines = [
-    'Todavía no. El líder está en eso.',
-    'Paciencia. Dolfi está mandando un audio explicando cómo va a funcionar.',
-    'Bloqueado. Ni Meta AI sabe a quién te tocó.',
-    'Sigue bloqueado. Igual que el ALL ROUNDED 2027.',
-  ];
+  /* ---------- sorteo (cifrado por persona con su token) ---------- */
+  let SORTEO = null, SORTEO_MIO = null;
+  const enc = new TextEncoder();
+  const sha = async (s) => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+  const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  async function descifrar(k, c) {
+    const ct = Uint8Array.from(atob(c), (ch) => ch.charCodeAt(0));
+    const flujo = [];
+    for (let i = 0; i * 32 < ct.length; i++) flujo.push(...await sha(`sqp-key|${k}|${i}`));
+    return JSON.parse(new TextDecoder().decode(ct.map((b, i) => b ^ flujo[i])).trim());
+  }
+  async function cargarSorteo() {
+    try {
+      const r = await fetch('/SQP/sorteo.json', { cache: 'no-store' });
+      if (r.ok) SORTEO = await r.json();
+    } catch (e) {}
+    if (SORTEO && K && crypto.subtle) {
+      const id = hex(await sha('sqp-id|' + K)).slice(0, 32);
+      const e = SORTEO.entradas.find((x) => x.i === id);
+      if (e) { try { SORTEO_MIO = await descifrar(K, e.c); } catch (err) {} }
+    }
+    renderSorteo();
+  }
+  const lockLines = ['Todavía no, weón. El líder está en eso.', 'Paciencia. Dolfi está grabando un audio explicando cómo va a funcionar.',
+    'Bloqueado. Ni Meta AI sabe a quién te tocó.', 'Sigue bloqueado. Igual que el ALL ROUNDED 2027.'];
   let li = 0;
-  $('#lock').addEventListener('click', () => toast(lockLines[li++ % lockLines.length]));
+  function renderSorteo() {
+    const dd = $('#sorteo-dd');
+    const nombre = YO || (SORTEO_MIO && SORTEO_MIO.de);
+    if (SORTEO_MIO) {
+      dd.innerHTML = `Hecho <span class="tag ok">listo</span><small>Wena ${esc(SORTEO_MIO.de)}. Tu amigo secreto te está esperando. Mira que nadie esté viendo tu pantalla.</small><button class="lock-btn go" id="lock" type="button">🎁 Ver a quién me tocó</button>`;
+      $('#lock').addEventListener('click', openReveal);
+    } else if (SORTEO) {
+      dd.innerHTML = nombre
+        ? `Hecho <span class="tag ok">listo</span><small>Wena ${esc(nombre)}. No estás en el sorteo. ¿No apañaste o qué, weón?</small>`
+        : `Hecho <span class="tag ok">listo</span><small>Sorteado entre ${SORTEO.participantes.length}. Abre tu link personal para ver quién te tocó. Sin link no hay amigo secreto.</small><button class="lock-btn" id="lock" type="button">🔒 Ver a quién me tocó</button>`;
+      const b = $('#lock'); if (b) b.addEventListener('click', () => toast('Necesitas tu link personal. Pídeselo a Dolfi por interno.'));
+    } else {
+      dd.innerHTML = (nombre
+        ? `Pendiente<small>Wena ${esc(nombre)}. Todavía no se sortea. Cuando salga, aquí mismo aprietas y te sale tu amigo secreto. Mientras, tu link ya sirve para votar.</small>`
+        : `Pendiente<small>Se sortea apenas estén todos los nombres. Cada uno recibe su link personal por interno: ahí aprietas y te sale quién te tocó.</small>`)
+        + `<button class="lock-btn" id="lock" type="button">🔒 Ver a quién me tocó</button>`;
+      $('#lock').addEventListener('click', () => toast(lockLines[li++ % lockLines.length]));
+    }
+  }
+  const rvLines = ['Suerte con eso.', 'Ni Meta AI sabe qué regalarle.', 'Cagaste.', 'Podría ser peor. Podría haber sido Meta AI.', 'Ojo: tiene gustos raros.', 'Algo se te va a ocurrir. O no.'];
+  let spinning = false;
+  function openReveal() {
+    if (!SORTEO_MIO || spinning) return;
+    $('#modal').classList.remove('hidden'); document.body.classList.add('lock');
+    $('#rv-hola').textContent = `Wena, ${SORTEO_MIO.de}. Te tocó…`;
+    const slot = $('#slot'), name = $('#slot-name'), line = $('#rv-line');
+    slot.classList.remove('won'); line.textContent = '';
+    const pool = (SORTEO.participantes || []).filter((n) => n !== SORTEO_MIO.de);
+    spinning = true;
+    let i = 0, delay = 55;
+    const steps = reduce ? 1 : 22;
+    (function spin() {
+      if (i++ < steps) { name.textContent = pick(pool); delay *= 1.09; setTimeout(spin, delay); return; }
+      name.textContent = SORTEO_MIO.para; slot.classList.add('won'); line.textContent = pick(rvLines);
+      const r = slot.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, 180);
+      spinning = false;
+    })();
+  }
+  function closeReveal() { if (spinning) return; $('#modal').classList.add('hidden'); document.body.classList.remove('lock'); }
+  $('#rv-again').addEventListener('click', openReveal);
+  $('#rv-close').addEventListener('click', closeReveal);
+  $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeReveal(); });
+
+  /* ---------- Wrapped ---------- */
+  const SLIDES = [
+    { bg: 'linear-gradient(160deg,#D7412E,#7d1d12)', h: `<p class="s-k">SQP Wrapped 2026</p><p class="s-big">Un año de puras weás</p><p class="s-sub">Resumido para gente que no lee el grupo. O sea, todos ustedes.</p>` },
+    { bg: 'linear-gradient(160deg,#0E3628,#1E5A44)', h: `<p class="s-k">Este año SQP mandó</p><p class="s-big">47.554</p><p class="s-mid">mensajes.</p><p class="s-sub">189.401 palabras. Leerlo entero toma 12 horas y media. Nadie lo ha hecho. Bueno, uno sí, y quedó con daño cerebral.</p>` },
+    { bg: 'linear-gradient(160deg,#E9B949,#c98a1c)', fg: '#13211B', h: `<p class="s-k">El mensaje #1</p><p class="s-big q">“Oe tenemos q cómprale algo a este qlo”</p><p class="s-sub">Piwi, 6 de noviembre de 2025, 21:46. Así empezó todo. Nunca más hubo paz.</p>` },
+    { bg: 'linear-gradient(160deg,#13211B,#2b3a33)', h: `<p class="s-k">Racha</p><p class="s-big">183 días</p><p class="s-mid">seguidos sin que SQP se callara.</p><p class="s-sub">Hubo mensajes en 392 de 398 días. El silencio más largo duró 51 horas, la primera semana. Nunca más, gracias a Dios.</p>` },
+    { bg: 'linear-gradient(160deg,#2B4C9B,#101f45)', h: `<p class="s-k">Tu día más intenso</p><p class="s-big">13 ago</p><p class="s-mid">629 mensajes. Récord absoluto.</p><p class="s-sub">La changa con tormenta eléctrica. Unos jugaron bajo los truenos como weones. Otros “decidieron no exponerse”.</p>` },
+    { bg: 'linear-gradient(160deg,#1E5A44,#0E3628)', h: `<p class="s-k">Tu hora favorita</p><p class="s-big">18:00</p><p class="s-mid">y el martes, tu día favorito.</p><p class="s-sub">Nadie en este grupo trabaja ni estudia. Bonus: 88 mensajes entre las 4 y las 6 de la mañana. ¿Qué chucha hacían?</p>` },
+    { bg: 'linear-gradient(160deg,#D7412E,#8f2416)', h: `<p class="s-k">Tu top 5 del año</p><ol><li><em>1</em>Apaño<small>404</small></li><li><em>2</em>Basado<small>310</small></li><li><em>3</em>Aura<small>235</small></li><li><em>4</em>Facto<small>140</small></li><li><em>5</em>Wena<small>131</small></li></ol><p class="s-sub">Menciones honrosas: GOAT (95), nashe (57), cooked (41). Vocabulario de primer nivel.</p>` },
+    { bg: 'linear-gradient(160deg,#5B2A86,#2a1142)', h: `<p class="s-k">Tus géneros</p><ol><li><em>1</em>Fútbol<small>353</small></li><li><em>2</em>Changa<small>178</small></li><li><em>3</em>Asado<small>125</small></li><li><em>4</em>Previa y carrete<small>59</small></li><li><em>5</em>Viñazo<small>54</small></li></ol><p class="s-sub">Pelota, carne y copete. Un grupo de profundas inquietudes intelectuales.</p>` },
+    { bg: 'linear-gradient(160deg,#E9B949,#d0941f)', fg: '#13211B', h: `<p class="s-k">Tu artista del año</p><p class="s-big">Dolfi</p><p class="s-mid">nombrado 586 veces.</p><p class="s-sub">Más que nadie. Sí, el mismo weón que hizo esta página. Pura coincidencia. Lolo (531) y Rayo Rai (492) completan el podio.</p>` },
+    { bg: 'linear-gradient(160deg,#1ED760,#0b7a35)', fg: '#062b14', h: `<p class="s-k">Tu emoji del año</p><p class="s-big" style="font-size:7rem">🤣</p><p class="s-mid">462 veces.</p><p class="s-sub">👏 segundo (262). 😢 tercero (146), por algo será.</p>` },
+    { bg: 'linear-gradient(160deg,#13211B,#000)', h: `<p class="s-k">Multimedia</p><ol><li><em>🎨</em>Stickers<small>955</small></li><li><em>📷</em>Fotos<small>409</small></li><li><em>👀</em>Ver una vez<small>291</small></li><li><em>🎙️</em>Audios<small>180</small></li><li><em>🎞️</em>GIFs<small>116</small></li></ol><p class="s-sub">Y 119 mensajes eliminados. Sabemos, culiaos. Sabemos.</p>` },
+    { bg: 'linear-gradient(160deg,#D7412E,#0E3628)', end: true, h: `<p class="s-k">Eso fue todo</p><p class="s-big">Gracias por otro año de weás</p><p class="s-sub">Nos vemos en el Viñazo. Traigan el regalo, el carbón y la dignidad (opcional).</p><div class="st-end"><button type="button" data-st="again">Ver de nuevo</button><button type="button" data-st="close">Cerrar</button></div>` },
+  ];
+  const DUR = 7000;
+  const stories = $('#stories'), slidesEl = $('#slides'), barsEl = $('#bars'), storyEl = $('#story');
+  slidesEl.innerHTML = SLIDES.map((s, i) => `<div class="slide hidden" data-i="${i}" style="background:${s.bg};color:${s.fg || '#fff'}">${s.h}</div>`).join('');
+  barsEl.innerHTML = SLIDES.map(() => '<span><i></i></span>').join('');
+  let cur = 0, t0 = 0, elapsed = 0, paused = false, raf = 0, open = false;
+  function show(i) {
+    cur = Math.max(0, Math.min(SLIDES.length - 1, i));
+    slidesEl.querySelectorAll('.slide').forEach((el, j) => { el.classList.toggle('hidden', j !== cur); el.classList.remove('on'); });
+    const el = slidesEl.children[cur];
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    [...barsEl.children].forEach((b, j) => { b.classList.toggle('done', j < cur); b.firstChild.style.width = j < cur ? '100%' : '0'; });
+    storyEl.querySelector('.st-top').style.color = SLIDES[cur].fg || '#fff';
+    elapsed = 0; t0 = performance.now();
+    if (SLIDES[cur].end) confetti(innerWidth / 2, innerHeight / 3, 160);
+  }
+  function loop(now) {
+    if (!open) return;
+    if (!paused) {
+      elapsed += now - t0;
+      const p = Math.min(1, elapsed / DUR);
+      barsEl.children[cur].firstChild.style.width = (p * 100) + '%';
+      if (p >= 1 && !SLIDES[cur].end) show(cur + 1);
+    }
+    t0 = now; raf = requestAnimationFrame(loop);
+  }
+  function openStories() {
+    open = true; stories.classList.remove('hidden'); document.body.classList.add('lock');
+    show(0); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function closeStories() { open = false; stories.classList.add('hidden'); document.body.classList.remove('lock'); cancelAnimationFrame(raf); }
+  $('#wr-open').addEventListener('click', openStories);
+  $('#wr-stack').addEventListener('click', openStories);
+  $('#wr-stack').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStories(); } });
+  $('#st-x').addEventListener('click', closeStories);
+  let downAt = 0;
+  for (const [id, dir] of [['#st-prev', -1], ['#st-next', 1]]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', () => { downAt = performance.now(); paused = true; });
+    b.addEventListener('pointerup', () => { paused = false; if (performance.now() - downAt < 260) show(cur + dir); });
+    b.addEventListener('pointerleave', () => { paused = false; });
+  }
+  slidesEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-st]'); if (!b) return;
+    if (b.dataset.st === 'again') show(0); else closeStories();
+  });
+  addEventListener('keydown', (e) => {
+    if (open) {
+      if (e.key === 'Escape') closeStories();
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    } else if (e.key === 'Escape') closeReveal();
+  });
+
+  /* ---------- Awards tapados ---------- */
+  const ENVS = [
+    ['🏆', 'Spam de Oro', 'Escribió casi 1 de cada 5 mensajes del grupo. Alguien quítele el celular.'],
+    ['📣', 'Premio Panorama', '73 invitaciones a changas, asados y juntas. El único que organiza algo en este grupo.'],
+    ['😂', 'Risa Fácil', '921 mensajes cagado de la risa. Se ríe hasta de los audios de 4 minutos.'],
+    ['🦉', 'Búho del Año', '140 mensajes entre la 1 y las 6 am. Duerme cuando el resto almuerza.'],
+    ['📢', 'Mayúsculas de Oro', '281 MENSAJES ASÍ, COMO SI ESTUVIERA ENOJADO. NO ESTÁ ENOJADO.'],
+    ['🎨', 'Sticker de Oro', 'Ganó por 24 stickers. Final de infarto, definida en el VAR.'],
+    ['🗳️', 'Premio Democracia', '4 encuestas. Una tenía la opción más honesta de la historia del grupo.'],
+    ['🎙️', 'Podcaster del Año', '60 audios. Hay otro integrante que en todo el año mandó cero. Cero.'],
+    ['🗣️', 'Monólogo del Año', '17 mensajes seguidos sin que ningún weón le contestara.'],
+    ['📝', 'Premio Novelista', 'El promedio de caracteres más alto del grupo. En SQP eso es literatura.'],
+    ['🤖', 'Mejor Amigo de Meta AI', 'Le habló 62 veces a un bot. Busquen ayuda profesional.'],
+    ['🧹', 'Borrador Serial', '26 mensajes eliminados y 104 editados. Algo esconde. Lo vamos a encontrar.'],
+  ];
+  $('#envs').innerHTML = ENVS.map(([e, c, p]) => `<button class="env" type="button"><span class="seal">SQP</span><div class="env-top"><div class="env-ico">${e}</div><div class="env-cat">${c}</div></div><p>${p}</p><div class="redact">ganador<i></i>sellado</div></button>`).join('');
+  const envLines = ['Sellado hasta el Viñazo, sapo.', 'Ni Meta AI sabe quién ganó.', 'Intentaste abrir un sobre. −500 de aura.', 'Paciencia, culiao.', 'Ni con el inspector de elementos, weón.'];
+  $('#envs').addEventListener('click', (e) => {
+    const b = e.target.closest('.env'); if (!b) return;
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); toast(pick(envLines));
+  });
+  const prep = $('#prep');
+  new IntersectionObserver(([en], obs) => {
+    if (!en.isIntersecting) return;
+    obs.disconnect();
+    prep.querySelectorAll('.ln').forEach((l, i) => setTimeout(() => l.classList.add('on'), reduce ? 0 : i * 420));
+    setTimeout(() => { $('#prep-bar').style.width = '87%'; }, reduce ? 0 : 600);
+    let p = 0; const pi = setInterval(() => { p = Math.min(87, p + 3); $('#prep-pct').textContent = p + '%'; if (p >= 87) { clearInterval(pi); $('#prep-pct').textContent = '87% · falta el carrete'; } }, 80);
+  }, { threshold: 0.3 }).observe(prep);
+
+  /* ---------- Votación ---------- */
+  const COL = { Dolfi: '#C99A2E', Pedrobben: '#D9468F', Piwi: '#2E86C1', 'Rayo Rai': '#1F8A70', Lolo: '#C2571B', Pipe: '#7A5CD6', PZ: '#D7412E', Bruhn: '#2B4C9B', Rotten: '#5E7D2A', 'Meta AI': '#6A3BD8' };
+  const INI = { Dolfi: 'D', Pedrobben: 'PB', Piwi: 'PW', 'Rayo Rai': 'RR', Lolo: 'L', Pipe: 'PI', PZ: 'PZ', Bruhn: 'B', Rotten: 'R', 'Meta AI': '🤖' };
+  const av = (n) => `<span class="av" style="background:${COL[n] || '#555'}">${INI[n] || esc(n[0])}</span>`;
+  let ST = null, VOTOS = {}, RES = null;
+
+  async function cargarVotacion() {
+    try {
+      const r = await fetch(API, { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      ST = await r.json();
+    } catch (e) { ST = null; }
+    if (!ST || !ST.activo) {
+      $('#v-status').innerHTML = `<div class="v-line">La votación no está disponible ahora mismo. Culpa de Meta AI. Prueba en un rato.</div>`;
+      return;
+    }
+    if (ADMIN) {
+      try { RES = await api({ k: ADMIN, accion: 'resultados' }); $('#admin-note').classList.remove('hidden'); $('#admin-out').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem('sqp:admin'); location.reload(); }; }
+      catch (e) { toast(e.message); ADMIN = null; sessionStorage.removeItem('sqp:admin'); }
+    }
+    if (K) {
+      try { const d = await api({ k: K, accion: 'yo' }); YO = d.nombre; VOTOS = d.votos || {}; }
+      catch (e) { K = null; localStorage.removeItem('sqp:k'); toast('Ese link no es de nadie de SQP. ¿Lo copiaste mal, weón?'); }
+    }
+    renderYo(); renderSorteo(); renderVotacion();
+  }
+
+  function renderYo() {
+    if (!YO) return;
+    $('#me').classList.remove('hidden');
+    $('#me-text').innerHTML = `👋 Wena, <b>${esc(YO)}</b>. Este link es solo tuyo: no lo mandí al grupo.<small>¿No eres ${esc(YO)}? <a href="#" id="logout">Salir</a></small>`;
+    $('#logout').addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem('sqp:k'); location.reload(); });
+  }
+
+  function todasLasCats() { return [...ST.categorias, ...(ST.propuestas || [])]; }
+
+  function renderStatus() {
+    const vot = ST.votaron || [], ya = vot.map((v) => v.nombre), total = todasLasCats().length;
+    const faltan = ST.integrantes.filter((n) => !ya.includes(n));
+    const cierre = new Date(ST.cierre).toLocaleString('es-CL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Santiago' });
+    $('#v-status').innerHTML = `
+      <div class="v-line"><b>Ya votaron (${ya.length}/9):</b>
+        <div class="pills">${vot.length ? vot.map((v) => `<span class="pill">${av(v.nombre)}${esc(v.nombre)} <small style="opacity:.6">${v.n}/${total}</small></span>`).join('') : '<span style="opacity:.6">nadie todavía. Típico.</span>'}</div></div>
+      <div class="v-line"><b>Faltan:</b>
+        <div class="pills">${faltan.map((n) => `<span class="pill off">${av(n)}${esc(n)}</span>`).join('') || '<span>nadie. Milagro de Navidad.</span>'}</div>
+        ${faltan.length ? '<div style="margin-top:6px;opacity:.7">Apúrense, culiaos.</div>' : ''}</div>
+      <div class="v-line">${ST.cerrada ? '<b>La votación cerró.</b> Resultados en la ceremonia.' : `Cierra el ${esc(cierre)}. Puedes cambiar tus votos hasta entonces.`}</div>`;
+  }
+
+  function catCard(c, esProp) {
+    const cands = [...ST.integrantes, ...(c.extra || [])];
+    const sel = VOTOS[c.id];
+    const puede = !!YO && !ST.cerrada && !ADMIN;
+    const mia = esProp && YO && c.autor === YO && !ST.cerrada && !ADMIN;
+    let body;
+    if (ADMIN && RES) {
+      const r = RES.resultados.find((x) => x.id === c.id) || { filas: [], total: 0 };
+      const max = r.filas[0] ? r.filas[0].votos : 0;
+      body = `<div class="res">${r.filas.length ? r.filas.map((f) => `<div class="res-r ${f.votos === max ? 'win' : ''}"><span>${f.votos === max ? '👑 ' : ''}${esc(f.nombre)}</span><div class="bar"><i style="width:${(f.votos / Math.max(1, r.total)) * 100}%"></i></div><span>${f.votos}</span></div>`).join('') : '<div class="cat-n">Sin votos todavía.</div>'}</div>`;
+    } else {
+      body = `<div class="cands">${cands.map((n) => `<button type="button" class="cand ${sel === n ? 'sel' : ''}" data-cat="${esc(c.id)}" data-n="${esc(n)}" ${puede ? '' : 'disabled'}>${av(n)}${esc(n)}</button>`).join('')}</div>`;
+    }
+    return `<div class="cat ${sel ? 'done' : ''}">
+      <div class="cat-h"><span class="cat-e">${esc(c.emoji || '🗣️')}</span><div style="flex:1"><div class="cat-t">${esc(c.titulo)}</div>
+      ${c.nota ? `<div class="cat-n">${esc(c.nota)}</div>` : ''}${esProp ? `<div class="cat-by">propuesta por ${esc(c.autor)}</div>` : ''}</div>
+      ${mia ? `<button type="button" class="mini" data-retirar="${esc(c.id)}">retirar</button>` : ''}
+      ${ADMIN && esProp ? `<button type="button" class="mini" data-borrar="${esc(c.id)}">borrar</button>` : ''}</div>${body}</div>`;
+  }
+
+  function renderVotacion() {
+    if (!ST || !ST.activo) return;
+    renderStatus();
+    $('#v-lock').classList.toggle('hidden', !!YO || !!ADMIN);
+    $('#cats').innerHTML = ST.categorias.map((c) => catCard(c, false)).join('');
+    const props = ST.propuestas || [];
+    $('#cats-p').innerHTML = props.map((c) => catCard(c, true)).join('');
+    $('#p-empty').classList.toggle('hidden', props.length > 0);
+    $('#propose').classList.toggle('hidden', !YO || ST.cerrada);
+    if (YO) {
+      const total = todasLasCats().length, n = todasLasCats().filter((c) => VOTOS[c.id]).length;
+      $('#v-prog').classList.remove('hidden');
+      $('#v-prog-t').textContent = n >= total ? `${n} de ${total} · listo, crack` : `${n} de ${total} · dale, weón`;
+      $('#v-prog-bar').style.width = (n / Math.max(1, total) * 100) + '%';
+      const mias = props.filter((p) => p.autor === YO).length;
+      $('#prop-btn').disabled = mias >= 3;
+      $('#prop-in').placeholder = mias >= 3 ? 'Ya propusiste 3. Retira una si quieres otra.' : 'Ej: El más probable que se mee en la piscina';
+    }
+  }
+
+  const selfLines = ['Votaste por ti mismo. −1.000 de aura, pero se acepta.', 'Autovoto detectado. Muy de líder.', 'Te votaste a ti mismo. Nadie te va a juzgar. Mentira, todos.'];
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('.cand');
+    if (b && !b.disabled) {
+      const cat = b.dataset.cat, n = b.dataset.n, prev = VOTOS[cat];
+      const nuevo = prev === n ? null : n;
+      if (nuevo) VOTOS[cat] = nuevo; else delete VOTOS[cat];
+      renderVotacion();
+      try {
+        const d = await api({ k: K, accion: 'votar', categoria: cat, candidato: nuevo });
+        VOTOS = d.votos;
+        if (nuevo && nuevo === YO) toast(pick(selfLines));
+        const total = todasLasCats().length;
+        if (Object.keys(VOTOS).length >= total && nuevo) { toast('Votaste en todo. Sellado hasta la ceremonia. Eres un ciudadano ejemplar.'); confetti(); }
+        refrescarEstado();
+      } catch (err) {
+        if (prev) VOTOS[cat] = prev; else delete VOTOS[cat];
+        renderVotacion(); toast(err.message);
+      }
+      return;
+    }
+    const r = e.target.closest('[data-retirar],[data-borrar]');
+    if (r) {
+      try {
+        const d = r.dataset.retirar
+          ? await api({ k: K, accion: 'retirar', id: r.dataset.retirar })
+          : await api({ k: ADMIN, accion: 'borrar-propuesta', id: r.dataset.borrar });
+        ST.propuestas = d.propuestas; renderVotacion(); toast('Categoría eliminada. Nunca existió.');
+      } catch (err) { toast(err.message); }
+    }
+  });
+
+  let refT;
+  function refrescarEstado() {
+    clearTimeout(refT);
+    refT = setTimeout(async () => {
+      try { const r = await fetch(API, { cache: 'no-store' }); const d = await r.json(); ST.votaron = d.votaron; ST.propuestas = d.propuestas; renderVotacion(); } catch (e) {}
+    }, 900);
+  }
+
+  $('#propose').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const inp = $('#prop-in'), titulo = inp.value.trim();
+    if (!titulo) return;
+    $('#prop-btn').disabled = true;
+    try {
+      const d = await api({ k: K, accion: 'proponer', titulo });
+      ST.propuestas = d.propuestas; inp.value = ''; renderVotacion();
+      toast('Propuesta publicada y firmada. Ahora hazte cargo, weón.');
+    } catch (err) { toast(err.message); $('#prop-btn').disabled = false; }
+  });
+
+  addEventListener('hashchange', () => { if (/(^|[#&])(k|admin)=/.test(location.hash)) location.reload(); });
+  cargarVotacion().then(cargarSorteo);
 })();
 </script>
 </body>

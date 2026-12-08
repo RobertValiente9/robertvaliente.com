@@ -13,6 +13,9 @@ juegomati/index.html    Mamba 81, juego de las tablas del 1 al 12 para Mati, con
 _redirects              /mamba, /mamba/*, /juegomativ2 y /juegomativ2/* redirigen a /juegomati/ para que no se rompan los links antiguos
 functions/api/records.js  ranking del juego (Pages Function + KV)
 functions/api/records-todovale.js  ranking del modo Todo vale (misma KV, clave `top-todovale`)
+SQP/index.html          landing del amigo secreto del grupo SQP: sorteo privado, Wrapped, Awards tapados y votación (noindex)
+SQP/sorteo.json         sorteo cifrado; cada uno descifra solo el suyo con su link personal (#k=…)
+functions/api/sqp.js    votación y propuestas de categorías del SQP (misma KV, claves `sqp:voto:*` y `sqp:prop:*`)
 ```
 
 En español. Cada nota es una carpeta con su `index.html` y repite el
@@ -34,6 +37,14 @@ namespace con el binding `RECORDS` y volver a desplegar. Sin eso el juego funcio
 igual, solo con el récord personal de cada navegador.
 
 Para borrar un apodo: en Cloudflare, KV → `mamba-records` → editar la clave `top`.
+
+## SQP
+
+Cada integrante entra con un link personal `/SQP/#k=<token>`. El servidor solo guarda
+hashes de los tokens (en `functions/api/sqp.js`) y `SQP/sorteo.json` va cifrado con
+cada token, así que nadie ve el amigo secreto de otro. Los tokens, los links y el
+script que sortea viven fuera de este repo. La votación cierra según `CIERRE` en
+`functions/api/sqp.js`; los resultados se ven con el link de admin.
 
 ## Pendiente
 
