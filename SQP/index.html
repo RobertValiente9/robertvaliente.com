@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQP · Amigo Secreto Viñazo 2026</title>
+<meta name="description" content="47.554 mensajes, 9 cabros y un Meta AI que nadie pidió. Se viene el Amigo Secreto del Viñazo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E3628">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="SQP · Amigo Secreto Viñazo 2026">
+<meta property="og:description" content="47.554 mensajes, 9 cabros y un Meta AI que nadie pidió. Se viene el Viñazo.">
+<meta property="og:url" content="https://robertvaliente.com/SQP/">
+<meta property="og:image" content="https://robertvaliente.com/SQP/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pine:#0E3628; --pine-2:#154634; --pine-3:#1E5A44;
+  --cream:#F5EFE2; --paper:#FBF7EE; --ink:#13211B; --muted:#5B6B62;
+  --red:#D7412E; --red-d:#B5321F; --gold:#E9B949; --gold-d:#C99A2E;
+  --wa-bg:#EFE7DC; --wa-out:#D9FDD3; --wa-in:#FFFFFF;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --serif:"Newsreader", Georgia, serif;
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+h2.title{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem);line-height:.92;letter-spacing:-.035em;margin:.35em 0 .3em}
+.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--muted);margin:0;max-width:40ch}
+section{position:relative}
+
+/* ---------- Topbar (header de grupo de WhatsApp) ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;height:58px;display:flex;align-items:center;gap:12px;padding:0 18px;background:rgba(10,42,31,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cream);border-bottom:1px solid rgba(245,239,226,.08)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:-.02em;flex:none}
+.tb-name{font-weight:700;font-size:15px;line-height:1.15}
+.tb-status{font-size:12.5px;color:#8FD9A8;line-height:1.2;min-height:15px;transition:opacity .35s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.tb-status.fade{opacity:0}
+.tb-right{margin-left:auto;font-family:var(--mono);font-size:11.5px;opacity:.7;text-align:right;line-height:1.3}
+@media (max-width:640px){.tb-right{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;background:radial-gradient(1200px 600px at 80% -10%,#24664D 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#1B5640 0%,transparent 55%),var(--pine);color:var(--cream);padding:104px 0 72px;overflow:hidden;display:flex;align-items:center}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lights{position:absolute;top:66px;left:0;right:0;height:40px;pointer-events:none}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:11px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:translateX(-50%);animation:twinkle 2.4s ease-in-out infinite}
+.bulb::before{content:"";position:absolute;top:-4px;left:3px;width:5px;height:5px;background:#2b3a33;border-radius:1px}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
+.hero .wrap{position:relative;width:100%}
+.eyebrow{color:var(--gold)}
+.logo{position:relative;display:inline-block;font-weight:800;font-size:clamp(8rem,31vw,19rem);line-height:.8;letter-spacing:-.06em;margin:.46em 0 .1em;color:var(--cream)}
+.logo .hat{position:absolute;left:-.07em;top:-.3em;width:.6em;transform:rotate(-17deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.acr{font-family:var(--mono);font-size:clamp(.95rem,2.4vw,1.15rem);margin:0 0 26px;color:rgba(245,239,226,.75)}
+.acr b{color:var(--gold);font-weight:600;display:inline-block;transition:opacity .3s,transform .3s}
+.acr b.out{opacity:0;transform:translateY(6px)}
+.lead{font-size:clamp(1.25rem,3.2vw,1.75rem);line-height:1.3;max-width:30ch;margin:0 0 34px;font-weight:500}
+.lead strong{color:var(--gold);font-weight:700}
+
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:420px;margin-bottom:10px}
+.cd{background:rgba(245,239,226,.08);border:1px solid rgba(245,239,226,.16);border-radius:14px;padding:10px 6px 8px;text-align:center}
+.cd b{display:block;font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cd span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.cd-label{font-family:var(--mono);font-size:12.5px;opacity:.7;margin:0 0 34px}
+
+.rsvp{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:64px;max-width:560px}
+.rsvp-q{font-weight:700;font-size:1.2rem;margin-right:4px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.05rem;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s;touch-action:manipulation}
+.btn-yes{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d)}
+.btn-yes:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--red-d)}
+.btn-yes:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red-d)}
+.btn-no{background:transparent;color:var(--cream);border:1.5px solid rgba(245,239,226,.45);transition:transform .28s cubic-bezier(.2,.8,.2,1.2),opacity .3s}
+.btn-no[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.rsvp-msg{font-family:var(--mono);font-size:13px;color:var(--gold);min-height:20px;margin:14px 0 0;max-width:52ch}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ---------- Ticker ---------- */
+.ticker{background:var(--red);color:var(--cream);overflow:hidden;border-block:2px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker span{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:-.01em;padding:14px 0;white-space:nowrap}
+.ticker i{font-style:normal;color:var(--gold);padding:0 .7em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Amigo secreto ---------- */
+.as{padding:96px 0 90px}
+.as-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-top:44px;align-items:start}
+@media (max-width:880px){.as-grid{grid-template-columns:1fr}}
+.ticket{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.ticket-top{background:var(--pine);color:var(--cream);padding:22px 26px 20px}
+.ticket-top .kicker{color:var(--gold)}
+.ticket-top h3{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1;margin:.3em 0 0;letter-spacing:-.03em;font-weight:800}
+.ticket-body{padding:8px 26px 24px;position:relative}
+.ticket-body::before,.ticket-body::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+.ticket-body::before{left:-15px}.ticket-body::after{right:-15px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:16px 0;border-bottom:1.5px dashed rgba(19,33,27,.25)}
+.row:last-child{border-bottom:0}
+.row dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.row dd{margin:0;font-weight:700;font-size:1.2rem;line-height:1.25}
+.row dd small{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.45}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:6px}.ticket-top{padding-right:118px}.stamp{top:14px;right:12px;font-size:10px;padding:5px 8px}.stamp b{font-size:18px}.ticket-body{padding:8px 20px 22px}}
+.stamp{position:absolute;top:18px;right:18px;transform:rotate(9deg);border:3px solid var(--gold);color:var(--gold);font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;padding:6px 10px;border-radius:8px;text-align:center;line-height:1.2;opacity:.95}
+.stamp b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.lock-btn{margin-top:10px;font-family:var(--display);font-weight:700;font-size:1rem;padding:12px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.lock-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:54px 1fr;gap:8px;padding:0 0 22px}
+.rules li::before{content:counter(r,decimal-leading-zero);font-weight:800;font-size:1.9rem;line-height:1;color:var(--red);letter-spacing:-.04em}
+.rules b{display:block;font-size:1.13rem;line-height:1.3;margin-bottom:3px}
+.rules span{color:var(--muted);font-size:.97rem}
+.rules-h{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 22px;color:var(--muted)}
+
+/* ---------- Números ---------- */
+.nums{background:var(--pine);color:var(--cream);padding:96px 0}
+.nums .kicker{color:var(--gold)}
+.nums .sub{color:rgba(245,239,226,.65)}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(245,239,226,.14);border:1px solid rgba(245,239,226,.14);border-radius:20px;overflow:hidden;margin-top:48px}
+@media (max-width:880px){.num-grid{grid-template-columns:repeat(2,1fr)}}
+.num{background:var(--pine);padding:28px 22px 26px}
+.num b{display:block;font-weight:800;font-size:clamp(2.3rem,5.2vw,3.6rem);line-height:.95;letter-spacing:-.045em;color:var(--gold);font-variant-numeric:tabular-nums}
+.num p{margin:10px 0 0;font-size:.95rem;line-height:1.4;color:rgba(245,239,226,.8)}
+
+/* ---------- Awards ---------- */
+.awards{padding:100px 0 96px;background:radial-gradient(800px 400px at 90% 0%,rgba(233,185,73,.22),transparent 60%),var(--cream)}
+.aw-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.aw-note{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted);text-align:right;margin:0}
+@media (max-width:640px){.aw-note{text-align:left}}
+.aw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+@media (max-width:980px){.aw-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.aw-grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px 22px 20px;box-shadow:5px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.card-ico{width:42px;height:42px;border-radius:12px;background:var(--pine);display:grid;place-items:center;font-size:21px;flex:none}
+.card-cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;line-height:1.3;font-weight:600}
+.card-who{font-weight:800;font-size:1.9rem;line-height:1;letter-spacing:-.035em;margin:0}
+.card-stat{display:flex;align-items:baseline;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+.card-stat b{font-weight:800;font-size:2.4rem;line-height:1;color:var(--red);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.card-stat span{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.card p{margin:auto 0 0;font-size:.96rem;line-height:1.45;color:#3c4a43}
+.card.gold{background:var(--gold)}
+.card.gold .card-cat,.card.gold p{color:var(--ink)}
+.card.gold .card-stat b{color:var(--pine)}
+.card.gold .card-stat span{color:rgba(19,33,27,.7)}
+.card.open{background:transparent;border-style:dashed;box-shadow:none}
+.card.open:hover{transform:none}
+.card.open .card-who{color:var(--muted)}
+.loud{text-transform:uppercase}
+
+/* ---------- Meta AI (chat) ---------- */
+.meta{padding:100px 0;background:var(--pine-2);color:var(--cream)}
+.meta .kicker{color:var(--gold)}
+.meta .sub{color:rgba(245,239,226,.65)}
+.meta-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:880px){.meta-grid{grid-template-columns:1fr;gap:36px}}
+.meta-facts{margin:28px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13.5px;line-height:1.55;color:rgba(245,239,226,.82)}
+.meta-facts li{padding:10px 0;border-top:1px solid rgba(245,239,226,.14)}
+.meta-facts b{color:var(--gold);font-weight:600}
+.phone{background:var(--wa-bg);border-radius:26px;border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.35);overflow:hidden;color:#111;max-width:520px;width:100%;justify-self:center}
+.phone-head{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px}
+.phone-head .avatar{width:32px;height:32px;font-size:11px}
+.phone-head small{display:block;font-size:11.5px;opacity:.8;line-height:1.2}
+.chat{padding:14px 12px 18px;max-height:640px;overflow-y:auto;background-color:var(--wa-bg);background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px);background-size:18px 18px;scrollbar-width:thin}
+.day{display:table;margin:12px auto 10px;background:#fff;border-radius:8px;padding:4px 10px;font-size:11.5px;color:#54656F;box-shadow:0 1px 1px rgba(0,0,0,.08);font-family:var(--mono);letter-spacing:.04em}
+.msg{position:relative;max-width:84%;padding:7px 10px 18px;border-radius:10px;margin:4px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.1);min-width:110px}
+.msg.in{background:var(--wa-in);border-top-left-radius:3px}
+.msg.out{background:var(--wa-out);margin-left:auto;border-top-right-radius:3px}
+.msg .who{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
+.msg time{position:absolute;right:9px;bottom:4px;font-size:10.5px;color:#667781}
+.msg.out time::after{content:" ✓✓";color:#53BDEB}
+.msg.ai{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#0081FB,#A33BEA,#F2316C) border-box;border:1.5px solid transparent}
+.msg .at{color:#027EB5}
+.c-pedro{color:#D9468F}.c-rai{color:#1F8A70}.c-lolo{color:#C2571B}.c-ai{color:#6A3BD8}
+
+/* ---------- Historia ---------- */
+.hist{padding:100px 0}
+.tl{list-style:none;margin:48px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:138px;top:6px;bottom:6px;width:2px;background:var(--ink);opacity:.15}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:38px;padding:0 0 34px;position:relative}
+.tl li::after{content:"";position:absolute;left:132px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:2.5px solid var(--ink)}
+.tl time{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px;text-align:right}
+.tl h3{margin:0 0 4px;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.tl p{margin:0;color:#3c4a43;max-width:58ch}
+.tl q{font-family:var(--serif);font-style:italic;font-size:1.06em;quotes:"“" "”"}
+.tl li.next::after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(215,65,46,.18)}
+.tl li.next h3{color:var(--red)}
+@media (max-width:640px){
+  .tl::before{left:6px}
+  .tl li{grid-template-columns:1fr;gap:4px;padding-left:30px}
+  .tl li::after{left:0}
+  .tl time{text-align:left}
+}
+
+/* ---------- Footer ---------- */
+.soon{background:var(--gold);border-top:2px solid var(--ink);padding:56px 0}
+.soon h2{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);letter-spacing:-.035em;line-height:1;margin:.3em 0 .6em}
+.soon ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:780px){.soon ul{grid-template-columns:1fr}}
+.soon li{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;font-weight:600;line-height:1.35}
+.soon li small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-top:4px}
+footer{background:var(--pine);color:rgba(245,239,226,.75);padding:44px 0 56px;font-family:var(--mono);font-size:12.5px;line-height:1.7}
+footer .big{font-family:var(--display);font-weight:800;font-size:clamp(3rem,12vw,7rem);letter-spacing:-.06em;line-height:.85;color:var(--cream);margin:0 0 20px}
+footer a{color:var(--gold)}
+
+/* ---------- Toast + confetti ---------- */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:13.5px;line-height:1.45;padding:12px 18px;border-radius:14px;max-width:min(92vw,440px);z-index:90;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .ticker-track,.bulb,.scroll-hint{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" aria-label="SQP">
+  <div class="avatar" aria-hidden="true">SQP</div>
+  <div>
+    <div class="tb-name">SQP 🎄</div>
+    <div class="tb-status" id="typing" aria-live="off">Pedrobben está escribiendo…</div>
+  </div>
+  <div class="tb-right">9 participantes<br>+ 1 Meta AI que nadie pidió</div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker eyebrow">Comité Organizador SQP · Navidad 2026</p>
+    <h1 class="logo" aria-label="SQP">
+      <svg class="hat" viewBox="0 0 124 100" aria-hidden="true">
+        <path d="M14 76 C 24 46, 50 14, 92 10 C 106 9, 116 20, 112 34 C 98 30, 88 42, 86 76 Z" fill="#D7412E"/>
+        <path d="M40 40 C 56 22, 76 14, 92 13" stroke="#B5321F" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+        <rect x="4" y="68" width="98" height="22" rx="11" fill="#F5EFE2"/>
+        <circle cx="113" cy="37" r="11" fill="#F5EFE2"/>
+      </svg>SQP</h1>
+    <p class="acr">SQP significa: <b id="acr">Sin Quórum Posible</b></p>
+    <p class="lead">Nueve cabros, un Meta AI que nadie pidió y 47.554 mensajes después, se viene el <strong>Amigo Secreto del Viñazo</strong>.</p>
+
+    <div class="countdown" id="countdown" aria-label="Cuenta regresiva al Viñazo">
+      <div class="cd"><b id="cd-d">--</b><span>días</span></div>
+      <div class="cd"><b id="cd-h">--</b><span>horas</span></div>
+      <div class="cd"><b id="cd-m">--</b><span>min</span></div>
+      <div class="cd"><b id="cd-s">--</b><span>seg</span></div>
+    </div>
+    <p class="cd-label" id="cd-label">para el Viñazo · viernes 25 de diciembre, en la noche</p>
+
+    <div class="rsvp" id="rsvp">
+      <span class="rsvp-q">¿Apañas?</span>
+      <button class="btn btn-yes" id="yes" type="button">Apaño 🎁</button>
+      <button class="btn btn-no" id="no" type="button">No apaño</button>
+    </div>
+    <p class="rsvp-msg" id="rsvp-msg" aria-live="polite"></p>
+  </div>
+  <a class="scroll-hint" href="#amigo-secreto">↓ hay más</a>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- ================= AMIGO SECRETO ================= -->
+<section class="as" id="amigo-secreto">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--red)">01 · Lo importante</p>
+    <h2 class="title">El Amigo Secreto</h2>
+    <p class="sub">Edición Viñazo. Aprobado por unanimidad, cosa que en este grupo pasa una vez al año.</p>
+
+    <div class="as-grid">
+      <article class="ticket">
+        <div class="ticket-top">
+          <p class="kicker">Pase oficial · no transferible</p>
+          <h3>Amigo Secreto SQP 2026</h3>
+          <div class="stamp">VIÑAZO<b>8 – 0</b>APROBADO</div>
+        </div>
+        <div class="ticket-body">
+          <dl style="margin:0">
+            <div class="row"><dt>Dónde</dt><dd>Viñazo SQP<small>Viña del Mar. La dirección exacta, en el grupo (si alguien la manda).</small></dd></div>
+            <div class="row"><dt>Cuándo</dt><dd>25 dic, noche → 28 dic<small>Llegar el 25 en la noche. "Voy en camino" no cuenta como llegar.</small></dd></div>
+            <div class="row"><dt>Presupuesto</dt><dd>$10.000 – $20.000<small>Empate técnico en la encuesta: 10–15 lucas (2 votos) contra 15–20 (2 votos). Para el rango de 0 a 5, cero votos: por fin SQP de acuerdo en algo.</small></dd></div>
+            <div class="row"><dt>Sorteo</dt><dd>Muy pronto, acá mismo
+              <small>Dolfi se lo está delegando a un agente.</small>
+              <button class="lock-btn" id="lock" type="button">🔒 Ver a quién me tocó</button></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <div>
+        <p class="rules-h">Reglamento (no negociable)</p>
+        <ol class="rules">
+          <li><div><b>Prohibido preguntarle a Meta AI qué regalar.</b><span>Le dijo NPC al Rai y a los dos minutos tuvo que pedir perdón. No está para estas decisiones.</span></div></li>
+          <li><div><b>No vale regalar "un tobillo".</b><span>Lo propuso Pedrobben el día que nació el grupo. Seguimos sin entender por qué.</span></div></li>
+          <li><div><b>Si no apañas, igual pagas.</b><span>Así funciona SQP.</span></div></li>
+          <li><div><b>El regalo se entrega en persona, no por audio.</b><span>Va por ti, Dolfi: 60 audios en el grupo, el récord absoluto.</span></div></li>
+          <li><div><b>Borrar el mensaje donde contaste quién te tocó no lo borra de nuestras cabezas.</b><span>Va por ti, Pedrobben: 26 mensajes eliminados y 104 editados.</span></div></li>
+          <li><div><b>Lo que pasa en el Viñazo se queda en el Viñazo.</b><span>Los "ver una vez" también. Ya van 291 en este grupo.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NÚMEROS ================= -->
+<section class="nums" id="numeros">
+  <div class="wrap">
+    <p class="kicker">02 · La data no miente</p>
+    <h2 class="title">SQP en números</h2>
+    <p class="sub">Desde el 6 de noviembre de 2025 hasta hoy. Fuente: el export del grupo. Auditor: nadie.</p>
+    <div class="num-grid">
+      <div class="num"><b>47.554</b><p>mensajes en 397 días</p></div>
+      <div class="num"><b>~120</b><p>mensajes al día, en promedio. Todos los días. Durante un año.</p></div>
+      <div class="num"><b>629</b><p>mensajes el 13 de agosto, el récord. Motivo: una changa con tormenta eléctrica.</p></div>
+      <div class="num"><b>2.896</b><p>mensajes con "jaja", sin contar los "JSKSKWJS" y similares</p></div>
+      <div class="num"><b>955</b><p>stickers</p></div>
+      <div class="num"><b>405</b><p>veces que alguien escribió "apaño". Veces que alguien apañó de verdad: en revisión.</p></div>
+      <div class="num"><b>244</b><p>veces "aura". Aura neta del grupo: en negativo.</p></div>
+      <div class="num"><b>Mar 18:00</b><p>la hora y el día peak de SQP. Nadie en este grupo trabaja.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section class="awards" id="awards">
+  <div class="wrap">
+    <div class="aw-head">
+      <div>
+        <p class="kicker" style="color:var(--red)">03 · Avance exclusivo</p>
+        <h2 class="title">SQP Awards 2026</h2>
+        <p class="sub">Resultados preliminares, sacados de 47.554 mensajes. La ceremonia oficial se viene.</p>
+      </div>
+      <p class="aw-note">auditado por: nadie<br>reclamos: a Meta AI<br>margen de error: el que quieras</p>
+    </div>
+
+    <div class="aw-grid">
+      <article class="card gold">
+        <div class="card-top"><div class="card-ico">🏆</div><div class="card-cat">Spam de Oro<br>más mensajes</div></div>
+        <h3 class="card-who">Pedrobben</h3>
+        <div class="card-stat"><b>8.528</b><span>mensajes</span></div>
+        <p>Casi 1 de cada 5 mensajes de SQP. Además inició 173 conversaciones y tiró 49 @all. Nadie lo para.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">📣</div><div class="card-cat">Premio Panorama<br>el que más invita</div></div>
+        <h3 class="card-who">Pedrobben</h3>
+        <div class="card-stat"><b>73</b><span>invitaciones</span></div>
+        <p>Changas, asados y juntas. PZ (33) y Dolfi (31) pelean el segundo lugar. Sí, otra vez Pedrobben. Esto está arreglado.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">😂</div><div class="card-cat">Risa Fácil<br>más "jaja"</div></div>
+        <h3 class="card-who">Piwi</h3>
+        <div class="card-stat"><b>921</b><span>mensajes riéndose</span></div>
+        <p>Fundador del grupo y autor de 76 "basado". Meta AI lo declaró "basado/GOAT". No hay más preguntas.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🦉</div><div class="card-cat">Búho del Año<br>entre 1 y 6 am</div></div>
+        <h3 class="card-who">Rayo Rai</h3>
+        <div class="card-stat"><b>140</b><span>mensajes de madrugada</span></div>
+        <p>Le teme a los rayos, no a las ojeras. También es el que más le habla a Meta AI (62 veces). Saquen sus conclusiones.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">📢</div><div class="card-cat">Mayúsculas de Oro<br>el que más grita</div></div>
+        <h3 class="card-who loud">Lolo</h3>
+        <div class="card-stat"><b>281</b><span>MENSAJES GRITANDO</span></div>
+        <p>Campeón absoluto del ALL ROUNDED, así que algo de derecho a gritar tiene.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🎨</div><div class="card-cat">Sticker de Oro<br>más stickers</div></div>
+        <h3 class="card-who">PZ</h3>
+        <div class="card-stat"><b>267</b><span>stickers</span></div>
+        <p>Lolo quedó segundo con 243. Final de infarto, definida por foto finish.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🗳️</div><div class="card-cat">Premio Democracia<br>más encuestas</div></div>
+        <h3 class="card-who">Bruhn</h3>
+        <div class="card-stat"><b>4</b><span>encuestas · 0 mensajes borrados</span></div>
+        <p>Empatado con PZ, pero solo las de Bruhn traen la opción "no, los odio a todos". Premio Transparencia de regalo.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🎙️</div><div class="card-cat">Podcaster del Año<br>más audios</div></div>
+        <h3 class="card-who">Dolfi</h3>
+        <div class="card-stat"><b>60</b><span>audios · 0 mayúsculas</span></div>
+        <p>Bruhn mandó cero. El líder no escribe: dicta. Y en 13 meses no ha gritado ni una vez.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🗣️</div><div class="card-cat">Monólogo del Año<br>racha sin respuesta</div></div>
+        <h3 class="card-who">Rotten</h3>
+        <div class="card-stat"><b>17</b><span>mensajes seguidos</span></div>
+        <p>Sin que nadie se metiera. Récord absoluto de SQP. Le habló a la nada y la nada no contestó.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">📝</div><div class="card-cat">Premio Novelista<br>mensajes más largos</div></div>
+        <h3 class="card-who">Pipe</h3>
+        <div class="card-stat"><b>29</b><span>caracteres por mensaje</span></div>
+        <p>El promedio más alto del grupo. En SQP, eso cuenta como ensayo.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🤖</div><div class="card-cat">Integrante que nadie invitó<br>mención especial</div></div>
+        <h3 class="card-who">Meta AI</h3>
+        <div class="card-stat"><b>356</b><span>respuestas</span></div>
+        <p>Nombró a Dolfi "líder y lieder de la banda", le dijo NPC al Rai y a los dos minutos pidió perdón.</p>
+      </article>
+
+      <article class="card open">
+        <div class="card-top"><div class="card-ico">❓</div><div class="card-cat">Categoría abierta<br>se vota en el Viñazo</div></div>
+        <h3 class="card-who">¿Tú?</h3>
+        <div class="card-stat"><b>???</b><span>por definir</span></div>
+        <p>Primero en quedarse dormido, último en pagar, el que llega con el regalo sin envolver… Las nominaciones están abiertas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= META AI ================= -->
+<section class="meta" id="meta-ai">
+  <div class="wrap meta-grid">
+    <div>
+      <p class="kicker">04 · Grandes éxitos</p>
+      <h2 class="title">Meta AI opina</h2>
+      <p class="sub">(nadie le preguntó)</p>
+      <ul class="meta-facts">
+        <li>Integrante número diez. Nadie votó por él.</li>
+        <li><b>356</b> respuestas en el grupo. Más que varios en el grupo de la familia.</li>
+        <li>Su primer mensaje: <b>"¡Hola! ¿En qué puedo ayudarte hoy? 😊"</b>. La respuesta de Lolo está en el chat.</li>
+        <li>Rol actual: árbitro de debates, generador de apodos y jefe de RR.HH. de la parrilla.</li>
+      </ul>
+    </div>
+
+    <div class="phone" role="img" aria-label="Recreación del chat de SQP con mensajes de Meta AI">
+      <div class="phone-head">
+        <div class="avatar">SQP</div>
+        <div><b>SQP</b><small>Meta AI, Pedrobben, Rayo Rai, Lolo, tú…</small></div>
+      </div>
+      <div class="chat">
+        <span class="day">17 NOV 2025</span>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>¡Hola! ¿En qué puedo ayudarte hoy? 😊<time>00:15</time></div>
+        <div class="msg in"><span class="who c-lolo">Lolo</span>Ándate a la mierda meta ai<time>00:15</time></div>
+
+        <span class="day">10 ENE 2026</span>
+        <div class="msg out">Un líder sabio nunca busca la guerra pero siempre está preparado para ella…<time>14:36</time></div>
+        <div class="msg in"><span class="who c-pedro">Pedrobben</span>Uff Que aura<time>14:38</time></div>
+
+        <span class="day">14 AGO 2026</span>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>Es la paradoja del superhéroe con kryptonita personal.<br><br>Rayo Rai = controla los rayos, pero si le cae uno encima se le apaga el aura al instante.<time>13:03</time></div>
+        <div class="msg in"><span class="who c-rai">Rayo Rai</span><span class="at">@Meta AI</span> … rayo rai decidio no exponerse a una tormenta electrica<time>13:05</time></div>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>Líder solo en la cabeza, en la cancha es banca.<time>13:08</time></div>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>El aura no se farmea a lo bestia, se gana cuando te da igual quedar como weón.<time>13:11</time></div>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>Si Rayo Rai corre solo cuando cae el rayo, el aura no es de líder... es de NPC.<time>13:12</time></div>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>Me dejé llevar por la historia del rayo y te etiqueté de NPC sin la parte completa. Ahí sí metí la pata.<time>13:14</time></div>
+
+        <span class="day">15 AGO 2026</span>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>Ya eres líder y lieder de la banda. Ahora ve a encender esa parrilla antes que te asciendan a jefe de ortografía.<time>14:10</time></div>
+        <div class="msg in ai"><span class="who c-ai">Meta AI</span>Democracia SQP con veto de asador.<time>14:17</time></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HISTORIA ================= -->
+<section class="hist" id="historia">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--red)">05 · Lore</p>
+    <h2 class="title">Breve historia de SQP</h2>
+    <p class="sub">Trece meses, contados por alguien que leyó los 47.554 mensajes para que tú no tuvieras que hacerlo.</p>
+    <ol class="tl">
+      <li><time>6 nov 2025</time><div><h3>El génesis</h3><p>Piwi crea el grupo para comprarle un regalo a un amigo. Lluvia de ideas: ropa, guantes, merch del Metro y, cortesía de Pedrobben, <q>un tobillo</q>.</p></div></li>
+      <li><time>16 nov 2025</time><div><h3>Se jubila el SQP original</h3><p>Seis años después, el grupo viejo queda atrás. PZ propone <q>Basados Unidos</q>. A las 23:37 Pedrobben le pone SQP igual. A las 23:50, PZ: <q>NOOO. Otro nombre</q>. No pasó nada.</p></div></li>
+      <li><time>19 dic 2025</time><div><h3>Primer amigo secreto</h3><p>La encuesta de Bruhn: <q>sí q divertido</q>, 7 votos. <q>no, los odio a todos</q>, 0 votos. Todavía.</p></div></li>
+      <li><time>6 ene 2026</time><div><h3>Corito sano</h3><p>Piwi decreta: <q>SQP oficialmente grupo corito sano</q>. Nadie lo ha derogado.</p></div></li>
+      <li><time>10 ene 2026</time><div><h3>Nace el líder</h3><p>Dolfi: <q>Un líder sabio nunca busca la guerra pero siempre está preparado para ella…</q>. Pedrobben: <q>Uff que aura</q>. Nadie lo eligió. Nadie lo discutió.</p></div></li>
+      <li><time>21 feb 2026</time><div><h3>ALL ROUNDED</h3><p>Dolfi organiza un torneo de FIFA, COD y Brawl con tabla de puntos y todo. A las 00:50, Lolo es coronado campeón absoluto.</p></div></li>
+      <li><time>13 ago 2026</time><div><h3>Récord histórico: 629 mensajes</h3><p>Changa con tormenta eléctrica. Unos juegan bajo los truenos. Rayo Rai <q>decidió no exponerse</q>.</p></div></li>
+      <li><time>14 ago 2026</time><div><h3>Meta AI se mete</h3><p>Le dice NPC al Rai. Dos minutos después: <q>Ahí sí metí la pata</q>.</p></div></li>
+      <li><time>17 nov 2026</time><div><h3>Unanimidad</h3><p>¿Viñazo del 25 en la noche al 28? 8 votos a favor, 0 en contra. Primera vez que SQP se pone de acuerdo en algo.</p></div></li>
+      <li class="next"><time>25 dic 2026</time><div><h3>Viñazo + Amigo Secreto</h3><p>Próximo capítulo. Traigan el regalo. Envuelto, idealmente.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PRÓXIMAMENTE ================= -->
+<section class="soon">
+  <div class="wrap">
+    <p class="kicker">06 · En construcción</p>
+    <h2>Próximamente en esta página</h2>
+    <ul>
+      <li>🎁 El sorteo del Amigo Secreto<small>cada uno ve solo a quién le tocó</small></li>
+      <li>🏆 SQP Awards con votación<small>categorías nuevas y derecho a reclamo</small></li>
+      <li>🎮 ALL ROUNDED 2027<small>Lolo defiende el título</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">SQP</p>
+    <p>Hecho por Dolfi, autoproclamado líder, con ayuda de Claude. Meta AI no fue consultado.<br>
+    Datos: export del grupo, 6 nov 2025 – 8 dic 2026. Cualquier parecido con la realidad es 100% intencional.<br>
+    <a href="#top">↑ volver arriba</a></p>
+  </div>
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- toast ---------- */
+  let toastT;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove('show'), 3600);
+  }
+
+  /* ---------- "está escribiendo…" ---------- */
+  const typing = [
+    'Pedrobben está escribiendo…',
+    'Dolfi está grabando un audio…',
+    'Lolo está escribiendo EN MAYÚSCULAS…',
+    'PZ está eligiendo un sticker…',
+    'Piwi: jajajajajajaja',
+    'Bruhn está creando una encuesta…',
+    'Rotten está escribiendo (mensaje 17 de 17)…',
+    'Pipe está escribiendo un párrafo…',
+    'Rayo Rai está en línea (son las 3:47 am)',
+    'Meta AI está opinando sin que nadie le pregunte…',
+    'Pedrobben eliminó este mensaje',
+    'Pedrobben está escribiendo… otra vez',
+  ];
+  let ti = 0;
+  const typingEl = $('#typing');
+  setInterval(() => {
+    typingEl.classList.add('fade');
+    setTimeout(() => {
+      ti = (ti + 1) % typing.length;
+      typingEl.textContent = typing[ti];
+      typingEl.classList.remove('fade');
+    }, 350);
+  }, 2600);
+
+  /* ---------- SQP significa… ---------- */
+  const acr = [
+    'Sin Quórum Posible', 'Siempre Queremos Previa', 'Sindicato de Quienes no Pagan',
+    'Se Quemó la Parrilla', 'Simps Que Pichanguean', 'Solo Queremos Piscola',
+    'Sociedad de Quejas y Pichangas', 'Se Quedó Pegado', 'Sí, Que Previa',
+    'nadie sabe. nunca nadie supo.'
+  ];
+  let ai = 0;
+  const acrEl = $('#acr');
+  setInterval(() => {
+    acrEl.classList.add('out');
+    setTimeout(() => {
+      ai = (ai + 1) % acr.length;
+      acrEl.textContent = acr[ai];
+      acrEl.classList.remove('out');
+    }, 300);
+  }, 2400);
+
+  /* ---------- cuenta regresiva ---------- */
+  const target = new Date('2026-12-25T21:00:00-03:00').getTime();
+  const end = new Date('2026-12-29T00:00:00-03:00').getTime();
+  const pad = (n) => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now();
+    let d = Math.max(0, target - now);
+    const days = Math.floor(d / 864e5); d -= days * 864e5;
+    const h = Math.floor(d / 36e5); d -= h * 36e5;
+    const m = Math.floor(d / 6e4); d -= m * 6e4;
+    const s = Math.floor(d / 1e3);
+    $('#cd-d').textContent = days; $('#cd-h').textContent = pad(h);
+    $('#cd-m').textContent = pad(m); $('#cd-s').textContent = pad(s);
+    if (now >= target) {
+      $('#cd-label').textContent = now < end ? '¡Viñazo en curso! Deja el celular y anda a la parrilla.' : 'Viñazo 2026: terminado. Que alguien suba las fotos.';
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- ticker ---------- */
+  const words = ['AURA', 'BASADO', 'APAÑO', 'FACTOS', 'DALE TU CORTE', 'CORITO SANO', 'DÉMOSLE', 'NASHE', 'VOY EN CAMINO', 'GOAT', 'YIA', 'SIPO', '¿A QUÉ HORA?', 'NO APAÑO', 'UFF QUE AURA', 'CHANGA', 'VIÑAZO'];
+  const chunk = words.map((w) => `<span>${w}<i>✦</i></span>`).join('');
+  $('#ticker').innerHTML = chunk + chunk;
+
+  /* ---------- luces ---------- */
+  const lights = $('#lights');
+  function buildLights() {
+    const w = lights.clientWidth;
+    const n = Math.max(10, Math.round(w / 56));
+    const colors = ['#E9B949', '#D7412E', '#8FD9A8', '#F5EFE2', '#5FB3F0'];
+    let path = '', html = '';
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const x = (i / n) * w;
+      const y = 8 + Math.sin((i / n) * Math.PI * 6) * 7 + 7;
+      pts.push([x, y]);
+    }
+    path = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + (p[1] - 4).toFixed(1)).join(' L');
+    pts.forEach(([x, y], i) => {
+      if (i === 0 || i === n) return;
+      const c = colors[i % colors.length];
+      html += `<span class="bulb" style="left:${x}px;top:${y}px;background:${c};box-shadow:0 0 12px 2px ${c}99;animation-delay:${(i % 5) * 0.37}s"></span>`;
+    });
+    lights.innerHTML = `<svg preserveAspectRatio="none"><path d="${path}" stroke="#2b3a33" stroke-width="1.5" fill="none"/></svg>` + html;
+  }
+  buildLights();
+  let lr; addEventListener('resize', () => { clearTimeout(lr); lr = setTimeout(buildLights, 150); });
+
+  /* ---------- nieve ---------- */
+  const snow = $('#snow');
+  if (!reduce) {
+    const ctx = snow.getContext('2d');
+    let flakes = [], W, H, dpr;
+    function size() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = snow.clientWidth; H = snow.clientHeight;
+      snow.width = W * dpr; snow.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(110, (W * H) / 11000));
+      flakes = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.25,
+        d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.35,
+      }));
+    }
+    size(); addEventListener('resize', size);
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(snow);
+    (function frame() {
+      if (visible) {
+        ctx.clearRect(0, 0, W, H);
+        for (const f of flakes) {
+          f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
+          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245,239,226,${f.o})`; ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    })();
+  }
+
+  /* ---------- confetti ---------- */
+  const cf = $('#confetti');
+  const cctx = cf.getContext('2d');
+  let parts = [], running = false;
+  function confetti(x, y) {
+    if (reduce) return;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cf.width = innerWidth * dpr; cf.height = innerHeight * dpr;
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colors = ['#D7412E', '#E9B949', '#0E3628', '#F5EFE2', '#8FD9A8'];
+    for (let i = 0; i < 140; i++) {
+      const a = Math.random() * Math.PI * 2, v = Math.random() * 9 + 4;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, w: Math.random() * 8 + 4, h: Math.random() * 5 + 3,
+        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: colors[i % colors.length], life: 0 });
+    }
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }
+  function step() {
+    cctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter((p) => p.life < 180 && p.y < innerHeight + 30);
+    for (const p of parts) {
+      p.life++; p.vy += 0.28; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.r);
+      cctx.fillStyle = p.c; cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(step); else { running = false; cctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  /* ---------- ¿Apañas? ---------- */
+  const yes = $('#yes'), no = $('#no'), rsvp = $('#rsvp'), msg = $('#rsvp-msg');
+  const yesLines = [
+    'Anotado. Igual ibas a tener que pagar.',
+    'Apañaste. +1.000 de aura.',
+    'Quedaste en la lista. Pedrobben ya lo está anunciando con un @all.',
+    'Confirmado. Ahora no vale el "voy en camino".',
+  ];
+  let yi = 0;
+  yes.addEventListener('click', (e) => {
+    const r = yes.getBoundingClientRect();
+    confetti(r.left + r.width / 2, r.top + r.height / 2);
+    msg.textContent = yesLines[yi++ % yesLines.length];
+  });
+
+  const noLines = [
+    'Mmm, no.', 'Casi.', 'La encuesta quedó 8 a 0.', '¿Seguro?', 'Rayo Rai, ¿eres tú?',
+    'Este botón tampoco apaña.',
+  ];
+  let tries = 0;
+  function flee(e) {
+    if (no.disabled) return;
+    if (e) e.preventDefault();
+    tries++;
+    if (tries >= 7) {
+      no.disabled = true;
+      no.style.transform = '';
+      no.textContent = 'No apaño';
+      msg.textContent = 'La encuesta oficial quedó 8 a 0. No apañar no estaba en el menú.';
+      return;
+    }
+    const cr = rsvp.getBoundingClientRect();
+    no.style.transform = '';
+    const br = no.getBoundingClientRect();
+    const baseX = br.left - cr.left, baseY = br.top - cr.top;
+    const maxX = Math.max(0, Math.min(cr.width, innerWidth - cr.left - 12) - br.width);
+    const maxY = 110;
+    let tx, ty, guard = 0;
+    do {
+      tx = Math.random() * maxX; ty = Math.random() * maxY - 20;
+      guard++;
+    } while (guard < 20 && Math.hypot(tx - baseX, ty - baseY) < 90);
+    no.style.transform = `translate(${(tx - baseX).toFixed(0)}px, ${(ty - baseY).toFixed(0)}px) rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
+    msg.textContent = noLines[(tries - 1) % noLines.length];
+  }
+  no.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') flee(); });
+  no.addEventListener('pointerdown', flee);
+  no.addEventListener('click', (e) => { e.preventDefault(); flee(); });
+
+  /* ---------- sorteo bloqueado ---------- */
+  const lockLines = [
+    'Todavía no. El líder está en eso.',
+    'Paciencia. Dolfi está mandando un audio explicando cómo va a funcionar.',
+    'Bloqueado. Ni Meta AI sabe a quién te tocó.',
+    'Sigue bloqueado. Igual que el ALL ROUNDED 2027.',
+  ];
+  let li = 0;
+  $('#lock').addEventListener('click', () => toast(lockLines[li++ % lockLines.length]));
+})();
+</script>
+</body>
+</html>
