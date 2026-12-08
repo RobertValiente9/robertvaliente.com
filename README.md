@@ -15,6 +15,7 @@ functions/api/records.js  ranking del juego (Pages Function + KV)
 functions/api/records-todovale.js  ranking del modo Todo vale (misma KV, clave `top-todovale`)
 SQP/index.html          landing del amigo secreto del grupo SQP: sorteo privado, Wrapped, Awards tapados y votación (noindex)
 SQP/sorteo.json         sorteo cifrado; cada uno descifra solo el suyo con su link personal (#k=…)
+SQP/m/                  fotos, stickers y audios del grupo, cifrados (AES-CTR); llaves.json trae la llave envuelta con el token de cada integrante
 functions/api/sqp.js    votación y propuestas de categorías del SQP (misma KV, claves `sqp:voto:*` y `sqp:prop:*`)
 ```
 
@@ -43,7 +44,8 @@ Para borrar un apodo: en Cloudflare, KV → `mamba-records` → editar la clave 
 Cada integrante entra con un link personal `/SQP/#k=<token>`. El servidor solo guarda
 hashes de los tokens (en `functions/api/sqp.js`) y `SQP/sorteo.json` va cifrado con
 cada token, así que nadie ve el amigo secreto de otro. Los tokens, los links y el
-script que sortea viven fuera de este repo. La votación cierra según `CIERRE` en
+script que sortea viven fuera de este repo. Lo mismo con los medios: en `SQP/m/` solo hay
+archivos cifrados, que se ven únicamente con un link personal. La votación cierra según `CIERRE` en
 `functions/api/sqp.js`; los resultados se ven con el link de admin.
 
 ## Pendiente

@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }) {
     const props = await propuestas(env.RECORDS);
     const resultados = [...CATEGORIAS, ...props].map((c) => {
       const conteo = {};
-      for (const v of Object.values(todos)) if (v[c.id]) conteo[v[c.id]] = (conteo[v[c.id]] || 0) + 1;
+      for (const [quien, v] of Object.entries(todos)) if (v[c.id] && v[c.id] !== quien) conteo[v[c.id]] = (conteo[v[c.id]] || 0) + 1;
       const filas = Object.entries(conteo).map(([nombre, votos]) => ({ nombre, votos })).sort((a, b) => b.votos - a.votos);
       return { id: c.id, emoji: c.emoji, titulo: c.titulo, autor: c.autor, filas, total: filas.reduce((s, f) => s + f.votos, 0) };
     });
@@ -143,6 +143,7 @@ export async function onRequestPost({ request, env }) {
     if (candidato !== null && !NOMBRES.includes(candidato) && !(cat.extra || []).includes(candidato)) {
       return json({ error: 'Ese candidato no está en SQP.' }, 400);
     }
+    if (candidato === yo) return json({ error: 'No te podís votar a ti mismo, ego culiao.' }, 400);
     const votos = await leerVotos(env.RECORDS, yo);
     if (candidato === null) delete votos[cat.id]; else votos[cat.id] = candidato;
     await env.RECORDS.put(clave(yo), JSON.stringify(votos));
