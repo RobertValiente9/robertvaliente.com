@@ -158,12 +158,14 @@ body.no-media .ph .lk{display:grid}
 .arch{padding:90px 0 96px;background:var(--paper)}
 .arch-lock{margin-top:22px;background:rgba(215,65,46,.08);border:1.5px dashed var(--red);border-radius:14px;padding:14px 18px;max-width:720px;line-height:1.45;display:none}
 body.no-media .arch-lock{display:block}
-.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 34px;margin:10px -22px 0;scrollbar-width:thin}
-.strip .pol{flex:0 0 210px;scroll-snap-align:center;padding-bottom:50px}
+.strip{display:flex;align-items:center;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 34px;margin:10px -22px 0;scrollbar-width:thin}
+.strip .pol{flex:0 0 210px;scroll-snap-align:center;padding-bottom:60px}
+.strip .pol .pic{aspect-ratio:var(--r,1)}
 .strip .pol:nth-child(odd){transform:rotate(-2.5deg)}.strip .pol:nth-child(even){transform:rotate(2deg) translateY(8px)}
 .strip .pol:hover{transform:rotate(0) scale(1.04)}
-.strip figcaption{white-space:normal;font-size:15px;bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.strip figcaption small{font-family:var(--mono);font-style:normal;font-size:10px;opacity:.6;margin-left:4px}
+.strip figcaption{white-space:normal;font-size:15px;bottom:8px}
+.strip figcaption .cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.strip figcaption small{display:block;margin-top:3px;font-family:var(--mono);font-style:normal;font-size:10px;opacity:.6}
 .pl{margin-top:26px;max-width:780px;background:var(--ink);color:var(--cream);border-radius:18px;padding:8px 8px 10px;box-shadow:6px 6px 0 #1ED760}
 .pl-h{display:flex;align-items:center;gap:14px;padding:12px 10px 14px;border-bottom:1px solid rgba(245,239,226,.1);margin-bottom:4px}
 .pl-cover{width:62px;height:62px;flex:none;border-radius:8px;background:linear-gradient(135deg,#1ED760,#0E3628);display:grid;place-items:center;font-weight:800;font-size:15px;color:#062b14;letter-spacing:-.03em}
@@ -518,7 +520,7 @@ footer a{color:var(--gold)}
   <div class="wrap">
     <p class="kicker" style="color:var(--red)">03 · Evidencia</p>
     <h2 class="title">Archivo SQP</h2>
-    <p class="sub">Fotos y audios que mandaron ustedes mismos. Nada inventado: pura evidencia.</p>
+    <p class="sub">Las fotos y audios que más risas sacaron este año. 😂 = cuántos cabros se rieron o tiraron sticker en los 15 minutos siguientes. 🔁 = alguien la volvió a mandar otro día.</p>
     <p class="arch-lock">🔒 <b>Fotos y audios solo para SQP.</b> Esta página es pública, así que todo va cifrado y se ve solo con tu link personal. Pídeselo a Dolfi por interno.</p>
     <div class="strip" id="strip"></div>
     <div class="pl">
@@ -1010,7 +1012,7 @@ footer a{color:var(--gold)}
     { bg: 'linear-gradient(160deg,#5B2A86,#2a1142)', h: `<p class="s-k">Tus stickers del año</p>${pod([ph('s1', 'Sticker de Kanye', 'stk'), 'Kanye', '20 veces'], [ph('s2', 'Emoji llorando', 'stk'), 'El llorón', '16'], [ph('s3', 'Goku kisasoo', 'stk'), 'Kisasoo', '13'])}<div class="stk-row">${['s4', 's5', 's6', 's7', 's8', 's9', 's10'].map((x) => ph(x, 'Sticker')).join('')}</div><p class="s-sub">2.086 stickers en el año. Kanye no habla, pero ganó igual.</p>` },
     { bg: 'linear-gradient(160deg,#E9B949,#d0941f)', fg: '#13211B', h: `<p class="s-k">Tu artista del año</p>${pod([av('Dolfi'), 'Dolfi', '586'], [av('Lolo'), 'Lolo', '531'], [av('Rayo Rai'), 'Rayo Rai', '492'])}<p class="s-sub">Los más nombrados. Ganó el mismo weón que hizo esta página. Pura coincidencia.</p>` },
     { bg: 'linear-gradient(160deg,#1ED760,#0b7a35)', fg: '#062b14', h: `<p class="s-k">Tus emojis del año</p>${pod(['<span class="em">🤣</span>', '', '462'], ['<span class="em">👏</span>', '', '262'], ['<span class="em">😢</span>', '', '146'])}<p class="s-sub">El 😢 tercero. Por algo será.</p>` },
-    { bg: 'linear-gradient(160deg,#13211B,#2b3a33)', h: `<p class="s-k">Paparazzi del año</p>${pod([av('Pedrobben'), 'Pedrobben', '233 fotos'], [av('Pipe'), 'Pipe', '121'], [av('PZ'), 'PZ', '102'])}<div class="s-pics">${ph('f-playa', 'Playa')}${ph('f-bubo', 'Puede ir el bubo')}${ph('f-copa', 'La copa')}</div><p class="s-sub">829 fotos en el año. Pedrobben solo: más de una cada dos días.</p>` },
+    { bg: 'linear-gradient(160deg,#13211B,#2b3a33)', h: `<p class="s-k">Paparazzi del año</p>${pod([av('Pedrobben'), 'Pedrobben', '233 fotos'], [av('Pipe'), 'Pipe', '121'], [av('PZ'), 'PZ', '102'])}<div class="s-pics">${ph('f-playa', 'Playa')}${ph('f-bubo', 'Puede ir el bubo')}${ph('f-detroit', 'Me di vuelta el Detroit')}</div><p class="s-sub">829 fotos en el año. Pedrobben solo: más de una cada dos días.</p>` },
     { bg: 'linear-gradient(160deg,#5B2A86,#1d0b30)', h: `<p class="s-k">Tus géneros</p><ol><li><em>1</em>Fútbol<small>353</small></li><li><em>2</em>Changa<small>178</small></li><li><em>3</em>Asado<small>125</small></li><li><em>4</em>Previa y carrete<small>59</small></li><li><em>5</em>Viñazo<small>54</small></li></ol><p class="s-sub">Pelota, carne y copete. Un grupo de profundas inquietudes intelectuales.</p>` },
     { bg: 'linear-gradient(160deg,#0b7a35,#062b14)', h: `<p class="s-k">Tu canción del año</p><p class="s-big" style="font-size:clamp(2.8rem,12vw,4.4rem)">Roberto IA</p><p class="s-mid">Dolfi (feat. ElevenLabs)</p><button class="s-play" type="button" data-play="a-ia"><span class="pb">▶</span>Reproducir</button><p class="s-sub">“Ese audio es más rv9 que el mismo rv9” —Pedrobben. “Siento q es dms canchero el Roberto IA” —Rotten.</p>` },
     { bg: 'linear-gradient(160deg,#13211B,#000)', h: `<p class="s-k">Multimedia</p><ol><li><em>🎨</em>Stickers<small>2.086</small></li><li><em>📷</em>Fotos<small>829</small></li><li><em>🎙️</em>Audios<small>382</small></li><li><em>🎞️</em>GIFs<small>347</small></li><li><em>👀</em>Ver una vez<small>291</small></li></ol><p class="s-sub">Y 119 mensajes eliminados. Sabemos, culiaos. Sabemos.</p>` },
@@ -1243,24 +1245,31 @@ footer a{color:var(--gold)}
   });
 
   /* ---------- Archivo: fotos + playlist ---------- */
+  // [id, pie, quién · cuándo, risas, reenviada, proporción]. Risas = cabros distintos que se rieron o tiraron sticker en los 15 min siguientes
   const FOTOS = [
-    ['f-aura', 'Q puto aura', '14 may'], ['f-playa', 'Fotarda basada', '15 sep'], ['f-bubo', '¿Puede ir el bubo?', '7 jul'],
-    ['f-4anos', 'Hace 4 años. 2 🩴, 1 🐐', '26 mar'], ['f-rayo', 'Meta AI dibujó al Rai. Cero aura.', '30 ago'], ['f-asado', 'Alguien apañó', '24 may'],
-    ['f-copa', 'Algo que jamás tuvieron los Girouette: una copa', '2 abr'], ['f-caja', 'Aura, versión caja', '15 may'], ['f-positivo', 'Salió positivo', '10 mar'],
-    ['f-cara', '“Ese es muy bueno”', '8 sep'], ['f-padres', 'Histórico', '3 jul'], ['f-pepi', 'Donde el Pepi, estamos aquí los cabros', '5 nov'],
+    ['f-cama', '¿Se puede mandar esta?', 'PZ · 7 sep', 6, 0, 4 / 3],
+    ['f-detroit', 'Me di vuelta el Detroit', 'Lolo · 28 abr', 3, 1],
+    ['f-tenis', 'El aura del tenis', 'Piwi · 19 may', 5, 0, 1.47],
+    ['f-lloro', '1.201 veces No Me Llores. ¿Quién te hizo tanto daño?', 'Bruhn · 15 may', 5, 0, 2.78],
+    ['f-sigma', 'Dresscode pal carrete', 'PZ · 7 jul', 4, 1],
+    ['f-tele', 'Pantalla grande pa ver a su equipo. Falló el HDMI.', 'Rayo Rai · 7 jun', 4],
+    ['f-jugando', '«No estamos jugando», dicha por Dolfi', 'Rotten · 7 nov', 4],
   ];
-  $('#strip').innerHTML = FOTOS.map(([id, cap, f]) => `<figure class="pol">${ph(id, esc(cap), 'pic')}<figcaption>${esc(cap)}<small>${f}</small></figcaption></figure>`).join('');
+  $('#strip').innerHTML = FOTOS.map(([id, cap, f, r, re, k = 1]) => `<figure class="pol" style="--r:${k};flex-basis:${Math.min(320, Math.round(210 * Math.sqrt(k)))}px">${ph(id, esc(cap), 'pic')}<figcaption><span class="cap">${esc(cap)}</span><small>${f} · <span title="${r} cabros se rieron">😂 ${r}</span>${re ? ' · <span title="La reenviaron otro día">🔁 ×2</span>' : ''}</small></figcaption></figure>`).join('');
+  // [id, título, quién, fecha, segundos, risas, nota]. Ordenados por risas
   const TRACKS = [
-    ['a-ia', 'Roberto IA', 'Dolfi', '6 dic', '0:04', 'feat. ElevenLabs. Más rv9 que el mismo rv9.'],
-    ['a-party', 'Hay international party', 'Dolfi', '5 dic', '0:18', '“Buena talla bro pero nunca más, se me subió el pulso” —Pedrobben'],
-    ['a-lore', 'Cuenten lore', 'Pedrobben', '24 may', '1:44', 'Piwi pidió lore. Terminó en Terrazas del Arrayán.'],
-    ['a-isma', 'Le achicaste la calle a Isma Couso', 'Dolfi', '17 mar', '0:58', '“Eres muy Chad Roberto” —Piwi'],
-    ['a-futbol', 'Top emotional moments football', 'Pipe', '27 mar', '0:12', 'Bro piensa que está en un compilado de YouTube.'],
-    ['a-rai', 'El Rai responde', 'Rayo Rai', '29 sep', '0:15', '“¿Quiénes son los vírgenes locos?” Respondió en tres audios. Este es el primero.'],
-    ['a-ia2', 'Roberto IA (desconfigurado)', 'Dolfi', '6 dic', '0:12', '“Ahí como que se me desconfiguró”'],
+    ['a-gym', 'Vamos mal bro', 'Dolfi', '24 may', 29, 5, '“De puro moco acumulado” —PZ. “Y bájale al gym” —Bruhn.'],
+    ['a-rai', '¿Quiénes son los vírgenes locos?', 'Rayo Rai', '29 sep', 15, 3, 'Dolfi preguntó. El Rai respondió en tres audios. Este es el primero.'],
+    ['a-lore', 'Cuenten lore', 'Pedrobben', '24 may', 104, 3, 'Piwi pidió lore. Terminó en Terrazas del Arrayán.'],
+    ['a-golazo', 'Golazo ctm', 'Pedrobben', '17 may', 22, 3, '“Jajajajanajanconchetumareee” —Piwi'],
+    ['a-ia2', 'Roberto IA (desconfigurado)', 'Dolfi', '6 dic', 12, 2, '“Ahí como que se me desconfiguró”'],
+    ['a-isma', 'Le achicaste la calle a Isma Couso', 'Dolfi', '17 mar', 58, 2, '“Eres muy Chad Roberto” —Piwi'],
+    ['a-ia', 'Roberto IA', 'Dolfi', '6 dic', 4, 1, 'feat. ElevenLabs. Una sola risa (Pipe), pero más rv9 que el mismo rv9.'],
   ];
-  $('#pl-meta').textContent = `${TRACKS.length} canciones · 3 min 43 s · solo éxitos`;
-  $('#pl-list').innerHTML = TRACKS.map(([id, t, who, f, d, n]) => `<div class="tr" data-tr="${id}"><button class="pb" type="button" aria-label="Reproducir ${esc(t)}">▶</button><div><div class="tt">${esc(t)}</div><div class="ta">${av(who)} ${esc(who)} · ${f} · ${esc(n)}</div></div><span class="td">${d}</span><div class="prog"><i></i></div></div>`).join('');
+  const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  const totalS = TRACKS.reduce((a, t) => a + t[4], 0);
+  $('#pl-meta').textContent = `${TRACKS.length} audios · ${Math.floor(totalS / 60)} min ${totalS % 60} s · ordenados por risas`;
+  $('#pl-list').innerHTML = TRACKS.map(([id, t, who, f, d, r, n]) => `<div class="tr" data-tr="${id}"><button class="pb" type="button" aria-label="Reproducir ${esc(t)}">▶</button><div><div class="tt">${esc(t)}</div><div class="ta">${av(who)} ${esc(who)} · ${f} · 😂 ${r} · ${esc(n)}</div></div><span class="td">${mmss(d)}</span><div class="prog"><i></i></div></div>`).join('');
 
   const player = new Audio();
   let sonando = null;
