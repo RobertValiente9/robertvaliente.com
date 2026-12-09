@@ -1,5 +1,5 @@
 // SQP: saludo personal y votación de los SQP Awards (/SQP/).
-// Usa la misma KV que Mamba 81 (binding RECORDS), con claves propias: sqp:voto:<apodo>.
+// Usa la misma KV que Mamba 81 (binding RECORDS), con claves propias: sqp:v:<apodo>|<categoría> (un voto por clave).
 // Cada integrante entra con su link personal (#k=token); acá solo están los SHA-256 de los tokens.
 // Los hashes los escribe ~/ClaudeCode/Personal/sqp/sqp.py — no editarlos a mano.
 const INTEGRANTES = {
@@ -46,8 +46,38 @@ async function sha256(texto) {
   return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const clave = (apodo) => 'sqp:voto:' + apodo;
-const leerVotos = async (kv, apodo) => (await kv.get(clave(apodo), { type: 'json' })) || {};
+// Un voto por clave, con el candidato también en la metadata: un solo list() trae todos los votos.
+// Así votar es una escritura ciega: KV no garantiza leer lo último ni deja escribir la misma clave
+// más de una vez por segundo, y con una clave por persona los votos seguidos se pisaban.
+const PV = 'sqp:v:';
+const claveVoto = (apodo, cat) => `${PV}${apodo}|${cat}`;
+const legado = (apodo) => 'sqp:voto:' + apodo;  // formato antiguo: todos los votos de uno en una sola clave
+
+async function listarVotos(kv, prefijo = PV) {
+  const out = {};
+  let cursor;
+  do {
+    const r = await kv.list({ prefix: prefijo, cursor });
+    for (const { name, metadata } of r.keys) {
+      const [apodo, cat] = name.slice(PV.length).split('|');
+      if (NOMBRES.includes(apodo) && cat && metadata && metadata.c) (out[apodo] ||= {})[cat] = metadata.c;
+    }
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  return out;
+}
+// Suma los votos que quedaron en el formato antiguo (se migran la próxima vez que esa persona vota).
+async function conLegado(kv, votos, apodos) {
+  for (const n of apodos) {
+    const viejo = await kv.get(legado(n), { type: 'json' });
+    if (!viejo) continue;
+    const v = (votos[n] ||= {});
+    for (const [c, x] of Object.entries(viejo)) if (!(c in v)) v[c] = x;
+  }
+  return votos;
+}
+const todosLosVotos = async (kv) => conLegado(kv, await listarVotos(kv), (await kv.list({ prefix: 'sqp:voto:' })).keys.map((k) => k.name.slice(9)).filter((n) => NOMBRES.includes(n)));
+const leerVotos = async (kv, apodo) => (await conLegado(kv, await listarVotos(kv, PV + apodo + '|'), [apodo]))[apodo] || {};
 const MAX_PROPUESTAS = 3;
 const leerPropuestasDe = async (kv, apodo) => (await kv.get('sqp:prop:' + apodo, { type: 'json' })) || [];
 
@@ -58,17 +88,9 @@ async function propuestas(kv) {
   return out.sort((a, b) => a.creada - b.creada);
 }
 
-async function quienesVotaron(kv) {
-  const lista = await kv.list({ prefix: 'sqp:voto:' });
-  const out = [];
-  for (const { name } of lista.keys) {
-    const apodo = name.slice('sqp:voto:'.length);
-    if (!NOMBRES.includes(apodo)) continue;
-    const v = await leerVotos(kv, apodo);
-    const n = Object.keys(v).length;
-    if (n) out.push({ nombre: apodo, n });
-  }
-  return out;
+async function quienesVotaron(kv, todos) {
+  todos ||= await todosLosVotos(kv);
+  return NOMBRES.filter((n) => todos[n] && Object.keys(todos[n]).length).map((n) => ({ nombre: n, n: Object.keys(todos[n]).length }));
 }
 
 export async function onRequestGet({ env }) {
@@ -92,8 +114,7 @@ export async function onRequestPost({ request, env }) {
 
   if (datos.accion === 'resultados') {
     if (!esAdmin) return json({ error: 'Solo el líder ve los resultados, sapo.' }, 403);
-    const todos = {};
-    for (const n of NOMBRES) todos[n] = await leerVotos(env.RECORDS, n);
+    const todos = await todosLosVotos(env.RECORDS);
     const props = await propuestas(env.RECORDS);
     const resultados = [...CATEGORIAS, ...props].map((c) => {
       const conteo = {};
@@ -101,7 +122,7 @@ export async function onRequestPost({ request, env }) {
       const filas = Object.entries(conteo).map(([nombre, votos]) => ({ nombre, votos })).sort((a, b) => b.votos - a.votos);
       return { id: c.id, emoji: c.emoji, titulo: c.titulo, autor: c.autor, filas, total: filas.reduce((s, f) => s + f.votos, 0) };
     });
-    return json({ resultados, votaron: await quienesVotaron(env.RECORDS), propuestas: props });
+    return json({ resultados, votaron: await quienesVotaron(env.RECORDS, todos), propuestas: props });
   }
 
   if (datos.accion === 'borrar-propuesta' && esAdmin) {
@@ -144,9 +165,18 @@ export async function onRequestPost({ request, env }) {
       return json({ error: 'Ese candidato no está en SQP.' }, 400);
     }
     if (candidato === yo) return json({ error: 'No te podís votar a ti mismo, ego culiao.' }, 400);
-    const votos = await leerVotos(env.RECORDS, yo);
+    const kv = env.RECORDS;
+    const viejo = await kv.get(legado(yo), { type: 'json' });
+    if (viejo) {  // primera vez que vota con el formato nuevo: pasa sus votos antiguos a una clave cada uno
+      const ya = (await listarVotos(kv, PV + yo + '|'))[yo] || {};
+      for (const [c, x] of Object.entries(viejo)) if (c !== cat.id && !(c in ya)) await kv.put(claveVoto(yo, c), x, { metadata: { c: x } });
+      await kv.delete(legado(yo));
+    }
+    if (candidato === null) await kv.delete(claveVoto(yo, cat.id));
+    else await kv.put(claveVoto(yo, cat.id), candidato, { metadata: { c: candidato } });
+    const votos = (await listarVotos(kv, PV + yo + '|'))[yo] || {};  // el list puede venir atrasado: se corrige con este voto
+    if (viejo) for (const [c, x] of Object.entries(viejo)) if (!(c in votos)) votos[c] = x;
     if (candidato === null) delete votos[cat.id]; else votos[cat.id] = candidato;
-    await env.RECORDS.put(clave(yo), JSON.stringify(votos));
     return json({ nombre: yo, votos });
   }
 

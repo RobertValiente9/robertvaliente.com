@@ -1139,8 +1139,7 @@ footer a{color:var(--gold)}
         if (sig) sig.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       }, 380);
       try {
-        const d = await api({ k: K, accion: 'votar', categoria: cat, candidato: nuevo });
-        VOTOS = d.votos;
+        await api({ k: K, accion: 'votar', categoria: cat, candidato: nuevo });  // el estado local manda: la respuesta del servidor puede venir atrasada
         const total = todasLasCats().length;
         if (Object.keys(VOTOS).length >= total && nuevo) { toast('Votaste en todo. Sellado hasta la ceremonia. Eres un ciudadano ejemplar.'); confetti(); }
         refrescarEstado();
