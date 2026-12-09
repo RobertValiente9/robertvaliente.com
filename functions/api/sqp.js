@@ -77,7 +77,15 @@ async function conLegado(kv, votos, apodos) {
   return votos;
 }
 const todosLosVotos = async (kv) => conLegado(kv, await listarVotos(kv), (await kv.list({ prefix: 'sqp:voto:' })).keys.map((k) => k.name.slice(9)).filter((n) => NOMBRES.includes(n)));
-const leerVotos = async (kv, apodo) => (await conLegado(kv, await listarVotos(kv, PV + apodo + '|'), [apodo]))[apodo] || {};
+// Los votos de uno se leen con un get por categoría: list() tarda en mostrar claves recién escritas, get no.
+async function leerNuevos(kv, apodo) {
+  const ids = [...CATEGORIAS, ...(await propuestas(kv))].map((c) => c.id);
+  const vals = await Promise.all(ids.map((id) => kv.get(claveVoto(apodo, id))));
+  const v = {};
+  ids.forEach((id, i) => { if (vals[i]) v[id] = vals[i]; });
+  return v;
+}
+const leerVotos = async (kv, apodo) => (await conLegado(kv, { [apodo]: await leerNuevos(kv, apodo) }, [apodo]))[apodo];
 const MAX_PROPUESTAS = 3;
 const leerPropuestasDe = async (kv, apodo) => (await kv.get('sqp:prop:' + apodo, { type: 'json' })) || [];
 
@@ -168,13 +176,13 @@ export async function onRequestPost({ request, env }) {
     const kv = env.RECORDS;
     const viejo = await kv.get(legado(yo), { type: 'json' });
     if (viejo) {  // primera vez que vota con el formato nuevo: pasa sus votos antiguos a una clave cada uno
-      const ya = (await listarVotos(kv, PV + yo + '|'))[yo] || {};
+      const ya = await leerNuevos(kv, yo);
       for (const [c, x] of Object.entries(viejo)) if (c !== cat.id && !(c in ya)) await kv.put(claveVoto(yo, c), x, { metadata: { c: x } });
       await kv.delete(legado(yo));
     }
     if (candidato === null) await kv.delete(claveVoto(yo, cat.id));
     else await kv.put(claveVoto(yo, cat.id), candidato, { metadata: { c: candidato } });
-    const votos = (await listarVotos(kv, PV + yo + '|'))[yo] || {};  // el list puede venir atrasado: se corrige con este voto
+    const votos = await leerVotos(kv, yo);
     if (viejo) for (const [c, x] of Object.entries(viejo)) if (!(c in votos)) votos[c] = x;
     if (candidato === null) delete votos[cat.id]; else votos[cat.id] = candidato;
     return json({ nombre: yo, votos });
